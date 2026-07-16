@@ -314,7 +314,7 @@ const ProjectCard = ({
   <article 
     className={`project-card ${project.featured ? 'card-featured' : ''} project-card-clickable`}
     style={isExpanded ? { 
-      animationDelay: `${index * 0.08}s`,
+      transitionDelay: `${index * 70}ms`,
     } : undefined}
     onClick={onClick}
   >
@@ -425,8 +425,11 @@ const Projects = () => {
           {/* View All Button */}
           <div className="projects-expand-container">
             <button 
+              type="button"
               onClick={() => setShowAll(!showAll)}
               className="projects-expand-btn"
+              aria-expanded={showAll}
+              aria-controls="more-projects"
             >
               <span>{showAll ? 'Show Less' : 'View All Projects'}</span>
               <svg 
@@ -444,7 +447,7 @@ const Projects = () => {
           </div>
           
           {/* Expandable Projects */}
-          <div className={`projects-expandable ${showAll ? 'expanded' : ''}`}>
+          <div id="more-projects" className={`projects-expandable ${showAll ? 'expanded' : ''}`}>
             <div className="projects-grid">
               {otherProjects.map((project, index) => (
                 <ProjectCard 

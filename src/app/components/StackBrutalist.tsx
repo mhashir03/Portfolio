@@ -3,13 +3,10 @@
 import React from 'react';
 
 const STACK = [
-  { label: 'LANGUAGES',  items: 'Python · TypeScript · JavaScript · Java · C/C++ · SQL' },
-  { label: 'FRONTEND',   items: 'React.js · Next.js · React Native · Expo · Tailwind CSS' },
-  { label: 'BACKEND',    items: 'Spring Boot · Spring Data JPA · REST APIs · Apache Kafka' },
-  { label: 'DATABASES',  items: 'SQL · MongoDB' },
-  { label: 'CLOUD',      items: 'Docker · AWS · GitHub Actions · Git' },
-  { label: 'TOOLS',      items: 'Cursor · Claude Code · Trello' },
-  { label: 'DATA & ML',  items: 'Pandas · NumPy · scikit-learn · PyTorch · OpenCV · spaCy · BeautifulSoup · LangChain' },
+  { label: 'LANGUAGES',  items: 'TypeScript · Python · JavaScript · Java · C/C++ · SQL' },
+  { label: 'FRAMEWORKS', items: 'Next.js · React · React Native · Spring Boot · Tailwind CSS · REST APIs' },
+  { label: 'INFRA',      items: 'PostgreSQL · MongoDB · Redis · Docker · AWS · GitHub Actions · Git · BullMQ' },
+  { label: 'AI & DEV',   items: 'LangChain · REST API · tree-sitter · ts-morph · pgvector · Cursor · Claude Code · Trello' },
 ];
 
 export default function StackBrutalist() {
@@ -19,7 +16,7 @@ export default function StackBrutalist() {
 
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, marginBottom: 10 }}>
           <span style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 13, color: 'var(--br-accent)' }}>04</span>
-          <span style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 11, color: 'var(--br-ink3)', letterSpacing: '.12em' }}>THE STACK</span>
+          <span style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 11, color: 'var(--br-ink3)', letterSpacing: '.12em' }}>TECHNICAL SKILLS</span>
         </div>
 
         <h2 style={{ fontWeight: 900, fontSize: 'clamp(36px,6vw,72px)', lineHeight: .9, letterSpacing: '-.04em', margin: '0 0 36px', textTransform: 'uppercase' }}>

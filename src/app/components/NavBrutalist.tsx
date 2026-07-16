@@ -9,16 +9,44 @@ const NAV_LINKS = [
   { label: 'CONTACT',    id: 'contact'  },
 ];
 
+const THEMES = [
+  { id: 'dark',       label: 'DARK',       colors: ['#0B0B0C', '#ECEAE3', '#FA3B14'] },
+  { id: 'light',      label: 'LIGHT',      colors: ['#EFEBE1', '#13120F', '#E1330A'] },
+  { id: 'cotton-candy', label: 'COTTON CANDY', colors: ['#FFF4FB', '#6ECFF6', '#FF7AC8'] },
+  { id: 'monkeytype', label: 'MONKEYTYPE', colors: ['#323437', '#D1D0C5', '#E2B714'] },
+  { id: 'matrix',     label: 'MATRIX',     colors: ['#000000', '#D1FFCD', '#15FF00'] },
+  { id: 'discord',    label: 'DISCORD',    colors: ['#313338', '#DCDEE3', '#5A65EA'] },
+  { id: 'vaporwave',  label: 'VAPORWAVE',  colors: ['#A4A7EA', '#F1EBF1', '#E368DA'] },
+  { id: 'cyberpunk',  label: 'CYBERPUNK',  colors: ['#080B12', '#FCEE0A', '#00F0FF'] },
+] as const;
+
+type ThemeId = typeof THEMES[number]['id'];
+
+const THEME_IDS = THEMES.map(({ id }) => id) as ThemeId[];
+
+function isThemeId(value: string | null): value is ThemeId {
+  return Boolean(value && THEME_IDS.includes(value as ThemeId));
+}
+
+function migrateSavedTheme(savedTheme: string | null, savedPalette: string | null): ThemeId {
+  if (savedPalette === 'vscode' || savedTheme === 'vscode' || savedTheme === 'windows-xp') return 'cotton-candy';
+  if (savedPalette === 'monkeytype') return 'monkeytype';
+  if (savedPalette === 'brutalist' && (savedTheme === 'light' || savedTheme === 'dark')) return savedTheme;
+  if (isThemeId(savedTheme)) return savedTheme;
+  return 'dark';
+}
+
 export default function NavBrutalist() {
   const [active,   setActive]       = useState('hero');
-  const [theme,    setTheme]        = useState<'dark'|'light'>('dark');
+  const [theme,    setTheme]        = useState<ThemeId>('dark');
+  const [themeOpen, setThemeOpen]   = useState(false);
   const [narrow,   setNarrow]       = useState(false);
+  const themeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Persist theme
-    const saved = localStorage.getItem('br-theme');
-    if (saved === 'light' || saved === 'dark') applyTheme(saved);
-    else if (window.matchMedia('(prefers-color-scheme: light)').matches) applyTheme('light');
+    const savedTheme = localStorage.getItem('br-theme');
+    const savedPalette = localStorage.getItem('br-palette');
+    applyTheme(migrateSavedTheme(savedTheme, savedPalette));
 
     const onScroll = () => {
       const ids = ['hero', 'projects', 'track', 'about', 'stack', 'contact'];
@@ -31,20 +59,32 @@ export default function NavBrutalist() {
     };
 
     const onResize = () => setNarrow(window.innerWidth < 600);
+    const onPointerDown = (event: PointerEvent) => {
+      if (!themeRef.current?.contains(event.target as Node)) setThemeOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setThemeOpen(false);
+    };
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
     onScroll(); onResize();
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
     };
   }, []);
 
-  function applyTheme(t: 'dark' | 'light') {
-    setTheme(t);
-    document.documentElement.setAttribute('data-br-theme', t);
-    localStorage.setItem('br-theme', t);
+  function applyTheme(nextTheme: ThemeId) {
+    setTheme(nextTheme);
+    document.documentElement.setAttribute('data-br-theme', nextTheme);
+    document.documentElement.removeAttribute('data-br-palette');
+    localStorage.removeItem('br-palette');
+    localStorage.setItem('br-theme', nextTheme);
   }
 
   function goTo(id: string) {
@@ -96,24 +136,90 @@ export default function NavBrutalist() {
           </nav>
         )}
 
-        {/* Theme toggle */}
-        <div style={{ display: 'flex', flexShrink: 0, border: '1px solid var(--br-line)', overflow: 'hidden' }}>
-          {(['dark', 'light'] as const).map(t => (
-            <button
-              key={t}
-              className={`br-theme-btn${theme === t ? ' br-theme-btn--active' : ''}`}
-              onClick={() => applyTheme(t)}
-              style={{
-                padding: '7px 13px', border: 0, cursor: 'pointer',
-                fontFamily: 'var(--font-mono-sp)', fontSize: 11, letterSpacing: '.05em',
-                background: theme === t ? 'var(--br-ink)' : 'transparent',
-                color:      theme === t ? 'var(--br-bg)'  : 'var(--br-ink2)',
-                borderLeft: t === 'light' ? '1px solid var(--br-line)' : 'none',
-              }}
-            >
-              {t.toUpperCase()}
-            </button>
-          ))}
+        {/* Theme picker */}
+        <div ref={themeRef} style={{ position: 'relative', flexShrink: 0 }}>
+          <button
+            className={`br-theme-trigger${themeOpen ? ' br-theme-trigger--open' : ''}`}
+            onClick={() => setThemeOpen(open => !open)}
+            aria-expanded={themeOpen}
+            aria-haspopup="menu"
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: 10,
+              border: '1px solid var(--br-line)', background: 'var(--br-bg)',
+              color: 'var(--br-ink)', cursor: 'pointer',
+              fontFamily: 'var(--font-mono-sp)', fontSize: 11, letterSpacing: '.06em',
+              padding: '8px 12px',
+            }}
+          >
+            <span className="br-theme-trigger-dot" style={{ width: 9, height: 9, background: 'var(--br-accent)', display: 'inline-block' }} />
+            THEME
+            <span className="br-theme-trigger-arrow" style={{ color: 'var(--br-ink3)' }}>↓</span>
+          </button>
+
+          <div
+            className={`br-theme-menu${themeOpen ? ' br-theme-menu--open' : ''}`}
+            role="menu"
+            aria-hidden={!themeOpen}
+            style={{
+              position: 'absolute', top: 'calc(100% + 8px)', right: 0,
+              width: 'min(88vw, 360px)', zIndex: 260,
+              border: '1px solid var(--br-line)', background: 'var(--br-bg)',
+              boxShadow: '8px 8px 0 var(--br-line2)',
+              maxHeight: 'calc(100vh - 82px)', overflowY: 'auto',
+              padding: 14,
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16, marginBottom: 12 }}>
+              <span style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 11, color: 'var(--br-ink3)', letterSpacing: '.1em' }}>
+                PALETTE
+              </span>
+              <span style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 11, color: 'var(--br-accent)', letterSpacing: '.1em' }}>
+                {THEMES.find(t => t.id === theme)?.label ?? theme.toUpperCase()}
+              </span>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : '1fr 1fr', gap: 8 }}>
+              {THEMES.map(({ id, label, colors }, index) => {
+                const selected = theme === id;
+
+                return (
+                  <button
+                    key={id}
+                    className={`br-theme-card${selected ? ' br-theme-card--active' : ''}`}
+                    onClick={() => applyTheme(id)}
+                    role="menuitemradio"
+                    aria-checked={selected}
+                    tabIndex={themeOpen ? 0 : -1}
+                    style={{
+                      border: `1px solid ${selected ? 'var(--br-ink)' : 'var(--br-line)'}`,
+                      background: selected ? 'var(--br-panel)' : 'transparent',
+                      color: 'var(--br-ink)', cursor: 'pointer',
+                      padding: 12, textAlign: 'left',
+                      fontFamily: 'var(--font-archivo)',
+                      transitionDelay: themeOpen ? `${index * 16}ms` : '0ms',
+                    }}
+                  >
+                    <span style={{ display: 'flex', gap: 4, marginBottom: 14 }} aria-hidden="true">
+                      {colors.map((color, i) => (
+                        <span
+                          key={i}
+                          style={{
+                            width: 14,
+                            height: 14,
+                            background: color,
+                            border: '1px solid rgba(0,0,0,.15)',
+                          }}
+                        />
+                      ))}
+                    </span>
+                    <span style={{ display: 'block', fontWeight: 900, fontSize: 12, letterSpacing: '.04em' }}>
+                      {label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </header>
     </>
