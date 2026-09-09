@@ -92,20 +92,21 @@ export default function IntroGate({ children }: { children: React.ReactNode }) {
               left: 0,
               right: 0,
               fontWeight: 900,
-              fontSize: '20vw',
+              fontSize: 'var(--br-hero-name-size)',
               lineHeight: 0.82,
               letterSpacing: '-.055em',
               margin: 0,
               textTransform: 'uppercase',
-              padding: '0 20px',
+              padding: 0,
               whiteSpace: 'nowrap',
-              overflow: 'hidden',
+              overflow: 'visible',
+              transform: 'translateX(var(--br-hero-name-shift, 0px))',
               fontFamily: 'var(--font-archivo)',
               color: 'var(--br-ink)',
             }}
           >
             {typed}
-            <span style={{ color: 'var(--br-accent)', animation: 'brBlink 1s step-end infinite' }}>
+            <span style={{ color: 'var(--br-accent)', letterSpacing: 0, animation: 'brBlink 1s step-end infinite' }}>
               .
             </span>
           </h1>

@@ -79,15 +79,15 @@ export default function SpotifyBrutalist() {
   const isLive   = nowPlaying?.isPlaying;
 
   return (
-    <div style={{ border: '1px solid var(--br-line)', padding: 24 }}>
+    <div className="br-spotify">
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <span style={{
-            width: 8, height: 8, borderRadius: '50%', flexShrink: 0,
-            background: isLive ? '#1DB954' : 'var(--br-ink3)',
-            animation: isLive ? 'brPulse 1.5s infinite' : 'none',
-          }} />
+          {isLive ? (
+            <span className="br-spotify-eq" aria-hidden>
+              <span /><span /><span />
+            </span>
+          ) : null}
           <span style={{ ...mono, fontSize: 11, color: 'var(--br-ink3)', letterSpacing: '.09em' }}>
             {loading ? 'CONNECTING…' : isLive ? 'NOW PLAYING' : hasTrack ? 'PAUSED' : 'NOT PLAYING'}
           </span>
@@ -138,7 +138,7 @@ export default function SpotifyBrutalist() {
               <div style={{
                 height: '100%',
                 width: `${progress * 100}%`,
-                background: isLive ? '#1DB954' : 'var(--br-ink3)',
+                background: isLive ? 'var(--br-accent)' : 'var(--br-ink3)',
                 transition: 'width .4s linear',
               }} />
             </div>

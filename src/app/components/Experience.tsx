@@ -5,6 +5,13 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 
 const experiences = [
   {
+    company: 'Leidos',
+    role: 'Software Engineer',
+    timeframe: 'Aug 2026 – Present',
+    location: 'St. Louis, MO',
+    summary: 'Building and shipping production software as a Software Engineer.',
+  },
+  {
     company: 'The Health App',
     role: 'Software Developer',
     timeframe: 'Jan 2026 – May 2026',

@@ -4,23 +4,88 @@ import React, { useEffect, useState } from 'react';
 import SpotifyBrutalist from './SpotifyBrutalist';
 
 const QUOTES = [
-  { text: 'First, solve the problem. Then, write the code.', author: 'John Johnson' },
-  { text: 'Simplicity is the ultimate sophistication.', author: 'Leonardo da Vinci' },
-  { text: 'Make it work, make it right, make it fast.', author: 'Kent Beck' },
-  { text: 'Any fool can write code a computer understands. Good programmers write code that humans understand.', author: 'Martin Fowler' },
-  { text: 'The best code is no code at all.', author: 'Jeff Atwood' },
+  {
+    text: 'Talk is cheap. Show me the code.',
+    author: 'Linus Torvalds',
+    role: 'Creator of Linux',
+  },
+  {
+    text: 'The most damaging phrase in the language is: "It\'s always been done that way."',
+    author: 'Grace Hopper',
+    role: 'COBOL pioneer',
+  },
+  {
+    text: 'The best way to predict the future is to invent it.',
+    author: 'Alan Kay',
+    role: 'OOP pioneer, Xerox PARC',
+  },
+  {
+    text: 'Simplicity is a great virtue but it requires hard work to achieve it.',
+    author: 'Edsger W. Dijkstra',
+    role: 'Turing Award winner',
+  },
+  {
+    text: 'Everybody should learn to program a computer, because it teaches you how to think.',
+    author: 'Steve Jobs',
+    role: 'Co-founder of Apple',
+  },
+  {
+    text: 'The computer was born to solve problems that did not exist before.',
+    author: 'Bill Gates',
+    role: 'Co-founder of Microsoft',
+  },
+  {
+    text: 'Move fast and break things.',
+    author: 'Mark Zuckerberg',
+    role: 'Co-founder of Meta',
+  },
+  {
+    text: 'Programs must be written for people to read, and only incidentally for machines to execute.',
+    author: 'Harold Abelson',
+    role: 'Author of SICP',
+  },
+  {
+    text: 'The only way to go fast is to go well.',
+    author: 'Robert C. Martin',
+    role: 'Author of Clean Code',
+  },
+  {
+    text: 'Controlling complexity is the essence of computer programming.',
+    author: 'Brian Kernighan',
+    role: 'Unix, Bell Labs',
+  },
+  {
+    text: 'Premature optimization is the root of all evil.',
+    author: 'Donald Knuth',
+    role: 'Creator of TeX',
+  },
+  {
+    text: 'When something is important enough, you do it even if the odds are not in your favor.',
+    author: 'Elon Musk',
+    role: 'Founder of SpaceX',
+  },
+  {
+    text: 'I am not a great programmer; I am just a good programmer with great habits.',
+    author: 'Kent Beck',
+    role: 'Creator of TDD',
+  },
+  {
+    text: 'Any fool can write code a computer understands. Good programmers write code humans understand.',
+    author: 'Martin Fowler',
+    role: 'Refactoring author, ThoughtWorks',
+  },
+  {
+    text: 'The best code is no code at all.',
+    author: 'Jeff Atwood',
+    role: 'Co-founder of Stack Overflow',
+  },
 ];
 
 export default function OffHours() {
   const [quoteIdx, setQuoteIdx] = useState(0);
-  const [visible,  setVisible]  = useState(true);
-  const [wide,     setWide]     = useState(true);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const check = () => setWide(window.innerWidth >= 680);
-    check();
-    window.addEventListener('resize', check);
-
     const timer = setInterval(() => {
       setVisible(false);
       setTimeout(() => {
@@ -29,47 +94,30 @@ export default function OffHours() {
       }, 220);
     }, 8000);
 
-    return () => {
-      window.removeEventListener('resize', check);
-      clearInterval(timer);
-    };
+    return () => clearInterval(timer);
   }, []);
 
   const q = QUOTES[quoteIdx];
 
   return (
-    <section id="about" style={{ padding: '80px 0', borderTop: '1px solid var(--br-line)', background: 'var(--br-bg)', color: 'var(--br-ink)', fontFamily: 'var(--font-archivo)' }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 28px' }}>
-
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, marginBottom: 10 }}>
-          <span style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 13, color: 'var(--br-accent)' }}>03</span>
-          <span style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 11, color: 'var(--br-ink3)', letterSpacing: '.12em' }}>ABOUT ME</span>
+    <section id="about" className="br-section">
+      <div className="br-section-inner">
+        <div className="br-section-label">
+          <span className="br-section-num">03</span>
         </div>
 
-        <h2 style={{ fontWeight: 900, fontSize: 'clamp(36px,6vw,72px)', lineHeight: .9, letterSpacing: '-.04em', margin: '0 0 36px', textTransform: 'uppercase' }}>
-          When I'm<br />not coding.
-        </h2>
+        <h2 className="br-section-title">About.</h2>
 
-        <div style={{ display: 'grid', gridTemplateColumns: wide ? '1fr 1.3fr' : '1fr', gap: 44, alignItems: 'start' }}>
+        <p style={{ fontSize: 18, lineHeight: 1.7, color: 'var(--br-ink2)', margin: '0 0 40px', maxWidth: 520 }}>
+          I&rsquo;m either playing pickleball or at the gym. I also love to go on walks around new parks and trails whilst listening to music.
+        </p>
 
-          {/* Left: bio + quote */}
-          <div>
-            <p style={{ fontSize: 16, lineHeight: 1.68, color: 'var(--br-ink2)', margin: '0 0 30px' }}>
-              I'm either playing pickleball or at the gym. I also love to go on walks around new parks and trails whilst listening to music.
-            </p>
-            <div style={{ borderLeft: '3px solid var(--br-accent)', padding: '14px 20px', opacity: visible ? 1 : 0, transition: 'opacity .22s' }}>
-              <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--br-ink)', margin: '0 0 10px', fontStyle: 'italic' }}>
-                &ldquo;{q.text}&rdquo;
-              </p>
-              <p style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 11, color: 'var(--br-accent)', margin: 0 }}>
-                &mdash; {q.author}
-              </p>
-            </div>
-          </div>
-
-          {/* Right: Spotify */}
-          <SpotifyBrutalist />
+        <div style={{ opacity: visible ? 1 : 0, transition: 'opacity .22s' }}>
+          <p className="br-quote">&ldquo;{q.text}&rdquo;</p>
+          <p className="br-quote-attr">{q.author} — {q.role}</p>
         </div>
+
+        <SpotifyBrutalist />
       </div>
     </section>
   );

@@ -1,28 +1,34 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 const EXPERIENCES = [
   {
-    timeframe: "SPRING '26",
+    timeframe: "AUG '26 — NOW",
+    org: 'Leidos',
+    role: 'Software Engineer',
+    impact: 'TBD',
+  },
+  {
+    timeframe: "Jan '26 - May '26",
     org: 'The Health App',
     role: 'Software Developer',
     impact: 'Shipped tested, multilingual health platform features as part of a 3-person Agile team building tools to help patients understand their health.',
   },
   {
-    timeframe: "FALL '25",
+    timeframe: "Aug '25 - Dec '25",
     org: 'Saint Louis University',
     role: 'Teaching Assistant — Operating Systems',
     impact: 'Supported 28 students through weekly office hours while grading 500+ Operating Systems labs and assignments in C.',
   },
   {
-    timeframe: "FALL '25",
+    timeframe: "Aug '25 - Dec '25",
     org: "Where's Religion?",
     role: 'Software Developer',
     impact: 'Delivered cross-platform features for 1,000+ users and production infrastructure including CI/CD and a zero-downtime MongoDB migration.',
   },
   {
-    timeframe: "SUMMER '25",
+    timeframe: "Jun '25 - Aug '25",
     org: 'Headstarter',
     role: 'Software Engineer Fellow',
     impact: 'Built production AI software for healthcare and real estate startups, including OCR/NLP pipelines and recommendation systems serving 1M+ users.',
@@ -30,53 +36,24 @@ const EXPERIENCES = [
 ];
 
 export default function TrackRecord() {
-  const [wide, setWide] = useState(true);
-
-  useEffect(() => {
-    const check = () => setWide(window.innerWidth >= 640);
-    check();
-    window.addEventListener('resize', check);
-    return () => window.removeEventListener('resize', check);
-  }, []);
-
   return (
-    <section id="track" style={{ padding: '80px 0', borderTop: '1px solid var(--br-line)', background: 'var(--br-bg)', color: 'var(--br-ink)', fontFamily: 'var(--font-archivo)' }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 28px' }}>
-
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, marginBottom: 10 }}>
-          <span style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 13, color: 'var(--br-accent)' }}>02</span>
-          <span style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 11, color: 'var(--br-ink3)', letterSpacing: '.12em' }}>EXPERIENCE</span>
+    <section id="experience" className="br-section">
+      <div className="br-section-inner">
+        <div className="br-section-label">
+          <span className="br-section-num">02</span>
         </div>
 
-        <h2 style={{ fontWeight: 900, fontSize: 'clamp(36px,6vw,72px)', lineHeight: .9, letterSpacing: '-.04em', margin: '0 0 36px', textTransform: 'uppercase' }}>
-          Where I&rsquo;ve<br />worked.
-        </h2>
+        <h2 className="br-section-title">Experience.</h2>
 
-        {/* Desktop: table header */}
-        {wide && (
-          <div style={{ display: 'grid', gridTemplateColumns: '110px 160px 200px 1fr', borderBottom: '2px solid var(--br-line)', paddingBottom: 10, fontFamily: 'var(--font-mono-sp)', fontSize: 10, color: 'var(--br-ink3)', letterSpacing: '.1em' }}>
-            <span>WINDOW</span><span>ORG</span><span>ROLE</span><span>IMPACT</span>
+        {EXPERIENCES.map((ex) => (
+          <div key={ex.org + ex.timeframe} className="br-exp-row">
+            <div>
+              <p className="br-exp-org">{ex.org}</p>
+              <p className="br-exp-role">{ex.role}</p>
+              <p className="br-exp-time">{ex.timeframe}</p>
+            </div>
+            <p className="br-exp-impact">{ex.impact}</p>
           </div>
-        )}
-
-        {EXPERIENCES.map((ex, i) => (
-          wide ? (
-            /* Desktop row */
-            <div key={i} style={{ display: 'grid', gridTemplateColumns: '110px 160px 200px 1fr', borderBottom: '1px solid var(--br-line2)', padding: '18px 0', alignItems: 'start', gap: 8 }}>
-              <div style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 12, color: 'var(--br-accent)' }}>{ex.timeframe}</div>
-              <div style={{ fontWeight: 700, fontSize: 15, color: 'var(--br-ink)' }}>{ex.org}</div>
-              <div style={{ fontSize: 14, color: 'var(--br-ink2)' }}>{ex.role}</div>
-              <div style={{ fontSize: 14, lineHeight: 1.55, color: 'var(--br-ink2)' }}>{ex.impact}</div>
-            </div>
-          ) : (
-            /* Mobile card */
-            <div key={i} style={{ borderBottom: '1px solid var(--br-line2)', padding: '20px 0' }}>
-              <div style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 11, color: 'var(--br-accent)', marginBottom: 6 }}>{ex.timeframe}</div>
-              <div style={{ fontWeight: 700, fontSize: 17, color: 'var(--br-ink)', marginBottom: 2 }}>{ex.org}</div>
-              <div style={{ fontSize: 13, color: 'var(--br-ink3)', marginBottom: 8 }}>{ex.role}</div>
-              <div style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--br-ink2)' }}>{ex.impact}</div>
-            </div>
-          )
         ))}
       </div>
     </section>

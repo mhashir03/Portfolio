@@ -1,11 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
-/* ── Data ─────────────────────────────────────────────────── */
 const PROJECTS = [
   {
-    n: '01', title: 'DEVGRAPH', org: 'PERSONAL', badge: null, year: '2026', featured: true,
+    n: '01', title: 'DEVGRAPH', org: 'PERSONAL', badge: null, year: '2026',
+    hook: 'AI-powered repository intelligence.',
     overview: 'AI-powered repository intelligence platform for importing GitHub repos and generating commit-pinned architecture graphs, hybrid code search, PR impact analysis, and citation-backed repo chat. Built as a TypeScript monorepo with Next.js, PostgreSQL, Redis, Docker, and BullMQ.',
     features: [
       'Built commit-pinned code graphs for TypeScript and JavaScript repos via tree-sitter and ts-morph with 95%+ symbol resolution',
@@ -21,10 +21,11 @@ const PROJECTS = [
       { l: 'Pipeline', t: 'BullMQ + Redis + SSE' },
     ],
     github: 'https://github.com/mhashir03/DevGraph',
-    live:   null,
+    live:   null as string | null,
   },
   {
-    n: '02', title: 'OPEN POLITIC', org: 'FALL 2025', badge: null, year: '2025', featured: true,
+    n: '02', title: 'OPEN POLITIC', org: 'FALL 2025', badge: null, year: '2025',
+    hook: 'Search and explore U.S. legislation.',
     overview: 'Full-stack platform for searching and exploring U.S. legislation. Led Scrum ceremonies for a 5-person team while developing the Next.js/React frontend and integrating Congress.gov REST APIs.',
     features: [
       'Led Scrum ceremonies for a 5-person team while developing the Next.js/React frontend using Trello',
@@ -42,7 +43,8 @@ const PROJECTS = [
     live:   null,
   },
   {
-    n: '03', title: 'KIRA', org: 'DEVFEST WASHU 2025', badge: 'TOP 10', year: '2025', featured: true,
+    n: '03', title: 'KIRA', org: 'DEVFEST WASHU 2025', badge: 'TOP 10', year: '2025',
+    hook: 'AI medical triage. Top 10 at DevFest WashU.',
     overview: 'AI-powered medical triage web app built with Next.js, React, and Gemini API. Responsive frontend with voice input and real-time AI symptom analysis — pivoted mid-hackathon to earn Top 10 among 40+ teams in under 24 hours.',
     features: [
       'Built AI-powered medical triage application using Next.js, React, and Gemini API',
@@ -58,10 +60,11 @@ const PROJECTS = [
       { l: 'Voice',     t: 'Web Speech API' },
     ],
     github: 'https://github.com/mhashir03/Kira',
-    live:   'https://kira-f8ypdssba-mhashir03s-projects.vercel.app/',
+    live:   null,
   },
   {
-    n: '04', title: 'OZZY', org: 'HACKSLU 2025', badge: 'MOST INNOVATIVE', year: '2025', featured: true,
+    n: '04', title: 'OZZY', org: 'HACKSLU 2025', badge: 'MOST INNOVATIVE', year: '2025',
+    hook: 'Speech accessibility. Most Innovative at HackSLU.',
     overview: 'React Native app built in 24 hours that helps users with speech difficulties communicate. Designed the complete frontend, brand identity, and logo, with secure Whisper API integration for real-time speech processing.',
     features: [
       'Designed the complete React Native frontend and created Ozzy\'s brand identity and logo',
@@ -77,10 +80,11 @@ const PROJECTS = [
       { l: 'Audio',     t: 'Expo AV & Expo Speech' },
     ],
     github: 'https://github.com/mhashir03/Ozzy',
-    live:   'https://ozzy-website-git-main-mhashir03s-projects.vercel.app/',
+    live:   null,
   },
   {
     n: '05', title: 'RECOIL SCRIPT', org: 'PERSONAL', badge: null, year: '2023',
+    hook: 'Hardware-timed mouse automation in Lua.',
     overview: 'Lua macro for Logitech G HUB that interfaces with hardware API for precise, consistent mouse movement automation. Event-driven architecture with millisecond-level timing, Caps Lock toggle, and multi-input detection.',
     features: [
       'Event-driven: watches for specific mouse + keyboard combinations',
@@ -100,160 +104,214 @@ const PROJECTS = [
   },
 ];
 
-/* ── Component ────────────────────────────────────────────── */
-export default function WorkBrutalist() {
-  const [expanded, setExpanded] = useState<string | null>(null);
-  const [showAll,  setShowAll]  = useState(false);
+type Mode = 'pin' | 'stack';
 
-  const visible = showAll ? PROJECTS : PROJECTS.filter(p => p.featured);
+function getMode(): Mode {
+  if (typeof window === 'undefined') return 'pin';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'stack';
+  return 'pin';
+}
+
+function supportsScrollTimeline() {
+  return typeof CSS !== 'undefined' && CSS.supports('animation-timeline', 'view()');
+}
+
+function pinMetrics(el: HTMLElement) {
+  const total = el.offsetHeight - window.innerHeight;
+  const top = el.getBoundingClientRect().top;
+  const progress = total <= 0 ? 0 : Math.max(0, Math.min(1, -top / total));
+  const pinY = window.scrollY + top;
+  return { total, top, progress, pinY };
+}
+
+export default function WorkBrutalist() {
+  const pinRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [mode, setMode] = useState<Mode>('pin');
+  const [cssPan, setCssPan] = useState(false);
+  const [active, setActive] = useState(0);
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const last = PROJECTS.length - 1;
+
+  useEffect(() => {
+    const apply = () => setMode(getMode());
+    apply();
+    setCssPan(supportsScrollTimeline());
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    reduce.addEventListener('change', apply);
+    return () => reduce.removeEventListener('change', apply);
+  }, []);
+
+  useEffect(() => {
+    if (mode !== 'pin') {
+      delete document.documentElement.dataset.worksSnap;
+      return;
+    }
+    let raf = 0;
+    const update = () => {
+      const el = pinRef.current;
+      const track = trackRef.current;
+      if (!el) return;
+      const { top, progress } = pinMetrics(el);
+      const i = Math.round(progress * last);
+      setActive(prev => (prev === i ? prev : i));
+      if (track) {
+        track.style.transform = cssPan
+          ? ''
+          : `translate3d(-${(progress * last * 100) / PROJECTS.length}%, 0, 0)`;
+      }
+      const inWorks = top <= 1 && el.getBoundingClientRect().bottom >= window.innerHeight - 1;
+      document.documentElement.dataset.worksSnap = inWorks ? 'on' : 'off';
+    };
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        update();
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+      delete document.documentElement.dataset.worksSnap;
+    };
+  }, [mode, last, cssPan]);
+
+  const goToIndex = useCallback((index: number) => {
+    const i = Math.max(0, Math.min(last, index));
+    if (mode === 'pin') {
+      const el = pinRef.current;
+      if (!el) return;
+      const { total, pinY } = pinMetrics(el);
+      window.scrollTo({ top: pinY + (i / last) * total, behavior: 'smooth' });
+      return;
+    }
+    setActive(i);
+  }, [last, mode]);
+
+  useEffect(() => {
+    if (mode === 'stack') return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      const el = pinRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const inView = rect.top < window.innerHeight && rect.bottom > 0;
+      if (!inView) return;
+      event.preventDefault();
+      goToIndex(active + (event.key === 'ArrowRight' ? 1 : -1));
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [active, goToIndex, mode]);
 
   function toggle(n: string) {
     setExpanded(prev => (prev === n ? null : n));
   }
 
   return (
-    <section id="projects" style={{ padding: '80px 0 60px', borderTop: '1px solid var(--br-line)', background: 'var(--br-bg)', color: 'var(--br-ink)', fontFamily: 'var(--font-archivo)' }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 28px' }}>
-
-        {/* Section label */}
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, marginBottom: 10 }}>
-          <span style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 13, color: 'var(--br-accent)' }}>01</span>
-          <span style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 11, color: 'var(--br-ink3)', letterSpacing: '.12em' }}>PROJECTS</span>
+    <section
+      id="projects"
+      ref={pinRef}
+      className={`br-works-pin${mode === 'stack' ? ' br-works-pin--stack' : ''}`}
+      style={{ ['--works-count' as string]: String(PROJECTS.length) }}
+    >
+      {mode !== 'stack' && (
+        <div className="br-works-snaps" aria-hidden="true">
+          {PROJECTS.map(p => (
+            <div key={p.n} className="br-works-snap" />
+          ))}
         </div>
-
-        <h2 style={{ fontWeight: 900, fontSize: 'clamp(36px,6vw,72px)', lineHeight: .9, letterSpacing: '-.04em', margin: '0 0 36px', textTransform: 'uppercase' }}>
-          What I&rsquo;ve<br />Built.
-        </h2>
-
-        {/* Table header */}
-        <div style={{ display: 'grid', gridTemplateColumns: '44px 1fr 1fr 64px', borderBottom: '2px solid var(--br-line)', paddingBottom: 10, fontFamily: 'var(--font-mono-sp)', fontSize: 10, color: 'var(--br-ink3)', letterSpacing: '.1em' }}>
-          <span>#</span><span>PROJECT</span><span>CONTEXT</span><span style={{ textAlign: 'right' }}>YR</span>
-        </div>
-
-        {visible.map(p => {
-          const isOpen = expanded === p.n;
-          return (
-            <article key={p.n} className={`br-project${isOpen ? ' br-project--open' : ''}`} style={{ borderBottom: '1px solid var(--br-line)', background: isOpen ? 'var(--br-panel)' : 'transparent', transition: 'background .2s', position: 'relative', overflow: 'hidden' }}>
-
-              {/* Ghost number */}
-              <div className="br-project-ghost" style={{ position: 'absolute', right: -4, top: '50%', transform: 'translateY(-58%)', fontWeight: 900, fontSize: 'clamp(80px,14vw,200px)', color: 'var(--br-ink)', opacity: isOpen ? .07 : .04, pointerEvents: 'none', userSelect: 'none', lineHeight: 1, letterSpacing: '-.06em', transition: 'opacity .3s' }}>
-                {p.n}
-              </div>
-
-              {/* Clickable row */}
-              <div
-                className="br-project-row"
-                onClick={() => toggle(p.n)}
-                style={{ display: 'grid', gridTemplateColumns: '44px 1fr 1fr 64px', alignItems: 'start', padding: '18px 0', cursor: 'pointer', borderLeft: `3px solid ${isOpen ? 'var(--br-accent)' : 'transparent'}`, transition: 'border-color .2s', gap: 8, position: 'relative', zIndex: 1 }}
+      )}
+      <div className="br-works-sticky">
+        <div
+          ref={trackRef}
+          className={`br-works-track${cssPan && mode === 'pin' ? ' br-works-track--css' : ''}`}
+        >
+          {PROJECTS.map((p, i) => {
+            const isOpen = expanded === p.n;
+            return (
+              <article
+                key={p.n}
+                className={`br-works-panel${isOpen ? ' br-works-panel--open' : ''}`}
+                aria-current={active === i ? 'true' : undefined}
               >
-                <span style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 12, color: 'var(--br-ink3)', paddingLeft: 10, paddingTop: 3 }}>{p.n}</span>
-                <div style={{ paddingRight: 12 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 8 }}>
-                    <span style={{ fontWeight: 800, fontSize: 'clamp(17px,2.2vw,23px)', letterSpacing: '-.02em' }}>{p.title}</span>
-                    {p.badge && (
-                      <span style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 10, fontWeight: 700, padding: '3px 8px', background: 'var(--br-accent)', color: 'var(--br-on-accent)', whiteSpace: 'nowrap' }}>
-                        {p.badge}
-                      </span>
-                    )}
+                <div className="br-works-meta">
+                  <div className="br-works-meta-left">
+                    <span className="br-works-index">{p.n}</span>
+                    <span>{p.org}</span>
                   </div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-                    {p.tech.map(t => (
-                      <span key={t} style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 10, color: 'var(--br-ink3)', border: '1px solid var(--br-line2)', padding: '2px 7px' }}>{t}</span>
-                    ))}
+                  <div className="br-works-meta-left">
+                    {p.badge && <span className="br-works-badge">{p.badge}</span>}
+                    <span>{p.year}</span>
                   </div>
                 </div>
-                <div style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 12, color: 'var(--br-ink3)', paddingTop: 3 }}>{p.org}</div>
-                <div style={{ display: 'flex', alignItems: 'start', justifyContent: 'flex-end', gap: 6, paddingTop: 3 }}>
-                  <span style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 12, color: 'var(--br-ink3)' }}>{p.year}</span>
-                  <span className="br-project-arrow" style={{ fontSize: 15, color: 'var(--br-accent)', fontWeight: 700 }}>{isOpen ? '↑' : '↓'}</span>
+
+                <h2 className="br-works-title">
+                  <button type="button" onClick={() => toggle(p.n)} aria-expanded={isOpen}>
+                    {p.title}
+                  </button>
+                </h2>
+
+                <p className="br-works-hook">{isOpen ? p.overview : p.hook}</p>
+                <div className="br-works-tech">
+                  {p.tech.map(t => <span key={t}>{t}</span>)}
                 </div>
-              </div>
 
-              {/* Hover peek — hints at hidden detail */}
-              {!isOpen && (
-                <div className="br-project-peek">
-                  <p className="br-project-peek-text">{p.overview}</p>
-                </div>
-              )}
-
-              {/* Expanded detail */}
-              {isOpen && (
-                <div style={{ padding: '4px 0 28px 57px', animation: 'brRise .22s ease' }}>
-                  <p style={{ fontSize: 15, lineHeight: 1.65, color: 'var(--br-ink2)', maxWidth: 680, margin: '0 0 20px', paddingRight: 20 }}>{p.overview}</p>
-
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', borderTop: '1px solid var(--br-line2)' }}>
-                    {/* Features */}
-                    <div style={{ padding: '18px 20px 18px 0', borderRight: '1px solid var(--br-line2)' }}>
-                      <div style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 10, color: 'var(--br-ink3)', letterSpacing: '.1em', marginBottom: 14 }}>KEY FEATURES</div>
+                <div className="br-works-detail-clip" inert={!isOpen}>
+                  <div className="br-works-detail-clip-inner">
+                    <div className="br-works-detail">
                       {p.features.map((f, fi) => (
-                        <div key={fi} style={{ display: 'flex', gap: 10, marginBottom: 9, alignItems: 'start' }}>
-                          <span style={{ color: 'var(--br-accent)', fontWeight: 700, lineHeight: 1.5, fontSize: 13, flexShrink: 0 }}>—</span>
-                          <span style={{ fontSize: 13, lineHeight: 1.55, color: 'var(--br-ink)' }}>{f}</span>
+                        <div key={fi} style={{ display: 'flex', gap: 10, marginBottom: 8, alignItems: 'start' }}>
+                          <span style={{ color: 'var(--br-accent)', flexShrink: 0 }}>—</span>
+                          <span style={{ fontSize: 14, lineHeight: 1.55, color: 'var(--br-ink)' }}>{f}</span>
                         </div>
                       ))}
+                      <div style={{ marginTop: 16, display: 'grid', gap: 6 }}>
+                        {p.stack.map((r) => (
+                          <div key={r.l} className="br-works-stack-row">
+                            <span style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 11, color: 'var(--br-ink3)' }}>{r.l}</span>
+                            <span style={{ fontSize: 13 }}>{r.t}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                    {/* Stack */}
-                    <div style={{ padding: '18px 0 18px 20px' }}>
-                      <div style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 10, color: 'var(--br-ink3)', letterSpacing: '.1em', marginBottom: 14 }}>STACK</div>
-                      {p.stack.map((r, ri) => (
-                        <div key={ri} style={{ display: 'grid', gridTemplateColumns: '90px 1fr', gap: 8, marginBottom: 8 }}>
-                          <span style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 11, color: 'var(--br-ink3)' }}>{r.l}</span>
-                          <span style={{ fontSize: 13, color: 'var(--br-ink)' }}>{r.t}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div style={{ display: 'flex', gap: 10, marginTop: 18, flexWrap: 'wrap' }}>
-                    {p.github && (
-                      <a className="br-link-chip" href={p.github} target="_blank" rel="noopener noreferrer" style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 12, color: 'var(--br-ink2)', border: '1px solid var(--br-line)', padding: '8px 14px', textDecoration: 'none' }}>GITHUB ↗</a>
-                    )}
-                    {p.live && (
-                      <a className="br-link-chip br-link-chip--accent" href={p.live} target="_blank" rel="noopener noreferrer" style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 12, color: 'var(--br-on-accent)', background: 'var(--br-accent)', border: '1px solid var(--br-accent)', padding: '8px 14px', textDecoration: 'none', fontWeight: 700 }}>WEBSITE ↗</a>
-                    )}
                   </div>
                 </div>
-              )}
-            </article>
-          );
-        })}
 
-        {!showAll && (
-          <button
-            className="br-expand-btn"
-            onClick={() => setShowAll(true)}
-            style={{
-              display: 'block', width: '100%', marginTop: 28,
-              padding: '16px 24px', cursor: 'pointer',
-              fontFamily: 'var(--font-mono-sp)', fontSize: 12, letterSpacing: '.08em',
-              background: 'transparent', color: 'var(--br-ink2)',
-              border: '1px solid var(--br-line)',
-            }}
-          >
-            VIEW ALL PROJECTS ↓
-          </button>
-        )}
+                <div className="br-works-actions">
+                  <button type="button" className="br-text-cta" onClick={() => toggle(p.n)}>
+                    {isOpen ? 'Close ↑' : 'Read more →'}
+                  </button>
+                  {p.github && (
+                    <a className="br-text-cta" href={p.github} target="_blank" rel="noopener noreferrer">
+                      GitHub ↗
+                    </a>
+                  )}
+                  {p.live && (
+                    <a className="br-text-cta" href={p.live} target="_blank" rel="noopener noreferrer">
+                      Live ↗
+                    </a>
+                  )}
+                </div>
 
-        {showAll && (
-          <button
-            className="br-expand-btn"
-            onClick={() => {
-              setShowAll(false);
-              if (expanded && !PROJECTS.find(p => p.featured && p.n === expanded)) {
-                setExpanded(null);
-              }
-            }}
-            style={{
-              display: 'block', width: '100%', marginTop: 28,
-              padding: '16px 24px', cursor: 'pointer',
-              fontFamily: 'var(--font-mono-sp)', fontSize: 12, letterSpacing: '.08em',
-              background: 'transparent', color: 'var(--br-ink2)',
-              border: '1px solid var(--br-line)',
-            }}
-          >
-            SHOW FEWER PROJECTS ↑
-          </button>
-        )}
+                <div className="br-works-dots" role="tablist" aria-label="Projects">
+                  {PROJECTS.map((dot, di) => (
+                    <button
+                      key={dot.n}
+                      type="button"
+                      className={`br-works-dot${active === di ? ' br-works-dot--active' : ''}`}
+                      aria-label={`Go to ${dot.title}`}
+                      onClick={() => goToIndex(di)}
+                    />
+                  ))}
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

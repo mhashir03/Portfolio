@@ -26,6 +26,12 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover" as const,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -34,8 +40,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-br-theme="dark"
-      className={`scroll-smooth ${GeistSans.variable} ${archivo.variable} ${spaceMono.variable}`}
+      data-br-theme="blush"
+      className={`${GeistSans.variable} ${archivo.variable} ${spaceMono.variable}`}
     >
       <body className={GeistSans.className}>
         <main className="min-h-screen">
