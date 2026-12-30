@@ -80,26 +80,6 @@ const PROJECTS: Project[] = [
     github: 'https://github.com/mhashir03/Ozzy',
     live:   { href: 'https://devpost.com/software/ozzy', label: 'Devpost' },
   },
-  {
-    n: '04', visual: 'recoil', title: 'RECOIL SCRIPT', org: 'PERSONAL', badge: null, year: '2023',
-    hook: 'Hardware-timed mouse automation in Lua.',
-    overview: 'Lua macro for Logitech G HUB that interfaces with hardware API for precise, consistent mouse movement automation. Event-driven architecture with millisecond-level timing, Caps Lock toggle, and multi-input detection.',
-    features: [
-      'Event-driven: watches for specific mouse + keyboard combinations',
-      'Millisecond-level timing for natural-feeling movement patterns',
-      'Caps Lock toggle for instant on/off mid-session',
-      'Direct Logitech G HUB Scripting API integration',
-    ],
-    tech: ['Lua', 'Logitech G HUB API', 'Input Automation'],
-    stack: [
-      { l: 'Language', t: 'Lua' },
-      { l: 'Platform', t: 'Logitech G HUB' },
-      { l: 'API',      t: 'G HUB Scripting API' },
-      { l: 'Domain',   t: 'Input Automation' },
-    ],
-    github: 'https://github.com/mhashir03/Recoil-Script',
-    live:   null,
-  },
 ];
 
 type Mode = 'pin' | 'stack';

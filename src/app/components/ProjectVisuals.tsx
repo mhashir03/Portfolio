@@ -84,42 +84,10 @@ function OzzyVisual() {
   );
 }
 
-/* ── Recoil Script: the script's loop, traced ────────────── */
-
-const LOOP = [
-  'Sleep(3)',
-  'MoveMouseRelative(0, 5)',
-  'Sleep(1)',
-  'MoveMouseRelative(-2, 0)',
-  'Sleep(1)',
-  'MoveMouseRelative(2, 0)',
-  'Sleep(1)',
-  'MoveMouseRelative(0, 5)',
-];
-const PASSES = 16;
-const TRACE = `M12 6 ${'v5 h-2 h2 v5 '.repeat(PASSES)}`;
-
-function RecoilVisual() {
-  return (
-    <div className="br-recoil">
-      <svg viewBox="0 0 22 172" aria-label={`Path the cursor takes over ${PASSES} passes of the loop`} role="img">
-        <path d={TRACE} />
-      </svg>
-      <div>
-        <pre>{`repeat\n${LOOP.map(l => `  ${l}`).join('\n')}\nuntil not\n  IsMouseButtonPressed(1)`}</pre>
-        <p className="br-stage-note">
-          <span>The script&rsquo;s real loop, and the path it draws: 10 px down per pass, with a 2 px tick to the left.</span>
-        </p>
-      </div>
-    </div>
-  );
-}
-
 const VISUALS = {
   tattle: TattleVisual,
   kira: KiraVisual,
   ozzy: OzzyVisual,
-  recoil: RecoilVisual,
 };
 
 export type VisualId = keyof typeof VISUALS;
