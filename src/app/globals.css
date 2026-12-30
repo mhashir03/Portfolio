@@ -3428,29 +3428,6 @@ html[data-br-theme][data-works-snap="on"] {
   text-wrap: pretty;
 }
 
-.ty-together { white-space: nowrap; }
-
-.ty-ball,
-.ty-disc {
-  display: inline-block;
-  width: .74em;
-  height: .74em;
-  vertical-align: -.06em;
-  border-radius: 50%;
-}
-
-.ty-ball svg { display: block; width: 100%; height: 100%; }
-
-.ty-disc {
-  position: relative;
-  background: repeating-radial-gradient(circle, #1B1519 0 1px, #332A30 1px 2px);
-  animation: ty-spin 1.8s linear infinite paused;
-}
-
-.ty-disc i { position: absolute; inset: 27%; border-radius: 50%; background: var(--br-accent) center / cover; }
-.ty-disc--on { animation-play-state: running; }
-@keyframes ty-spin { to { transform: rotate(1turn); } }
-
 .ty-music {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
@@ -3464,14 +3441,66 @@ html[data-br-theme][data-works-snap="on"] {
 .ty-music h3 { font: inherit; }
 .ty-music a { color: var(--br-ink); font-weight: 600; text-decoration: none; }
 .ty-music a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.ty-music > p a { display: block; font-size: clamp(22px, 2vw, 30px); line-height: 1.2; letter-spacing: -.025em; margin: 6px 0 2px; }
+.ty-song { display: flex; gap: 20px; align-items: center; }
+.ty-song img { flex: none; border-radius: 6px; }
+.ty-song a { display: block; font-size: clamp(22px, 2vw, 30px); line-height: 1.2; letter-spacing: -.025em; margin: 6px 0 2px; }
 .ty-music li { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--br-line); }
+
+/* Drawings hang on one line and slide sideways */
+.ty-section .ty-wall {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(20px, 3.4vw, 64px);
+  margin-inline: -28px;
+  padding: 4px 28px 48px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 28px;
+  scrollbar-width: none;
+}
+
+.ty-wall::-webkit-scrollbar { display: none; }
+.ty-wall li { flex: none; scroll-snap-align: start; }
+.ty-wall button { display: block; cursor: zoom-in; }
+
+.ty-wall img {
+  display: block;
+  width: auto;
+  height: min(70svh, 720px);
+  max-width: 84vw;
+  object-fit: contain;
+  object-position: bottom;
+  box-shadow: 0 34px 50px -34px rgb(44 24 46 / .5);
+}
+
+.ty-wall li:nth-child(even) img { height: min(54svh, 560px); }
+.ty-art { padding-bottom: 80px; }
+
+.ty-viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+  padding: 28px;
+  border: 0;
+  background: var(--br-bg);
+  color: var(--br-ink);
+}
+
+.ty-viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 16px; animation: ty-in .35s cubic-bezier(.22, 1, .36, 1); }
+.ty-viewer img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.ty-viewer div { display: flex; align-items: center; gap: 24px; font-size: 16px; }
+.ty-viewer span { margin-right: auto; color: var(--br-ink2); }
+.ty-viewer button { min-height: 44px; font-size: 16px; font-weight: 600; }
+@keyframes ty-in { from { opacity: 0; transform: scale(.985); } }
 
 .ty-tools {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   column-gap: 28px;
-  padding: 34px 0 38px;
+  align-items: baseline;
+  padding: 30px 0 34px;
   border-top: 1px solid var(--br-line);
 }
 
@@ -3486,8 +3515,6 @@ html[data-br-theme][data-works-snap="on"] {
   line-height: 1.4;
   letter-spacing: -.02em;
 }
-
-.ty-tools p { margin-top: 14px; text-wrap: balance; font-size: 17px; line-height: 1.5; color: var(--br-ink2); }
 
 .ty-contact {
   min-height: 100svh;
@@ -3525,7 +3552,11 @@ html[data-br-theme][data-works-snap="on"] {
   .ty-detail > div, .ty-music, .ty-tools { grid-template-columns: 1fr; }
   .ty-detail p { padding: 8px 0 0; }
   .ty-detail p:last-child { padding-bottom: 24px; }
-  .ty-tools { row-gap: 14px; padding: 28px 0 30px; }
+  .ty-tools { row-gap: 10px; padding: 24px 0 26px; }
+  .ty-section .ty-wall { margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
+  .ty-wall img { height: 56svh; }
+  .ty-wall li:nth-child(even) img { height: 46svh; }
+  .ty-viewer { padding: 20px; }
   .ty-tools ul { gap: 2px 20px; }
   .ty-music { margin-top: 48px; }
   .ty-contact { padding-bottom: 28px; }
@@ -3533,7 +3564,7 @@ html[data-br-theme][data-works-snap="on"] {
 
 @media (prefers-reduced-motion: reduce) {
   .ty-detail { transition: none; }
-  .ty-disc { animation: none; }
+  .ty-viewer[open] { animation: none; }
 }
 
 .br-footer {

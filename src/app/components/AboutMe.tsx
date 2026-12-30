@@ -20,32 +20,6 @@ function useSpotify() {
   return { song, top };
 }
 
-/** A small thing sitting in the sentence. Click the ball and it bounces. */
-function Ball() {
-  const ref = useRef<HTMLButtonElement>(null);
-  function bounce() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    ref.current?.animate(
-      [
-        { transform: 'translateY(0) rotate(0)', easing: 'cubic-bezier(.2, .7, .4, 1)' },
-        { transform: 'translateY(-130%) rotate(170deg)', offset: 0.3, easing: 'cubic-bezier(.6, 0, .8, .3)' },
-        { transform: 'translateY(0) rotate(270deg)', offset: 0.56, easing: 'cubic-bezier(.2, .7, .4, 1)' },
-        { transform: 'translateY(-42%) rotate(320deg)', offset: 0.74, easing: 'cubic-bezier(.6, 0, .8, .3)' },
-        { transform: 'translateY(0) rotate(360deg)' },
-      ],
-      { duration: 900 },
-    );
-  }
-  return (
-    <button ref={ref} type="button" className="ty-ball" onClick={bounce} onPointerEnter={e => { if (e.pointerType === 'mouse') bounce(); }} aria-label="Bounce the pickleball">
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="20" fill="#D9EA4C" />
-        <g fill="#8FA018"><circle cx="20" cy="20" r="3.1" /><circle cx="20" cy="8" r="2.7" /><circle cx="30.4" cy="14" r="2.7" /><circle cx="30.4" cy="26" r="2.7" /><circle cx="20" cy="32" r="2.7" /><circle cx="9.6" cy="26" r="2.7" /><circle cx="9.6" cy="14" r="2.7" /></g>
-      </svg>
-    </button>
-  );
-}
-
 export default function AboutMe() {
   const { song, top } = useSpotify();
   const text = useRef<HTMLParagraphElement>(null);
@@ -74,21 +48,20 @@ export default function AboutMe() {
     <section id="about" className="ty-section">
       <h2 className="ty-title">Hi, I’m Hashir</h2>
       <p ref={text} className="ty-statement">
-        {say('When I’m not building, I’m playing')}<span className="ty-together"><span data-w>pickleball</span> <Ball /></span> {say('or at the gym. I also love walking around new parks and trails, listening to')}
-        <span className="ty-together">
-          <span data-w>music.</span>{' '}
-          <span className={`ty-disc${song?.isPlaying ? ' ty-disc--on' : ''}`} aria-hidden="true"><i style={song?.albumImageUrl ? { backgroundImage: `url(${song.albumImageUrl})` } : undefined} /></span>
-        </span>
+        {say('I’m a software engineer and a part-time artist. I draw portraits in charcoal, play tennis and go to the gym. I also love walking around new parks and trails, listening to music.')}
       </p>
 
       {(song?.title || top.length > 0) && (
         <div className="ty-music">
           {song?.title && (
-            <p>
-              {song.isPlaying ? 'Playing right now' : 'Last played'}
-              <a href={song.songUrl} target="_blank" rel="noopener noreferrer">{song.title}</a>
-              <span>{song.artist}</span>
-            </p>
+            <div className="ty-song">
+              {song.albumImageUrl && <img src={song.albumImageUrl} alt="" width={96} height={96} />}
+              <p>
+                {song.isPlaying ? 'Playing right now' : 'Last played'}
+                <a href={song.songUrl} target="_blank" rel="noopener noreferrer">{song.title}</a>
+                <span>{song.artist}</span>
+              </p>
+            </div>
           )}
           {top.length > 0 && (
             <div>

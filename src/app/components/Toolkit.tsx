@@ -1,10 +1,10 @@
 import React from 'react';
 
 const TOOLS = [
-  { verb: 'I write', items: ['TypeScript', 'Python', 'JavaScript', 'Swift', 'Java', 'C/C++', 'SQL'], proof: 'Kira and Ozzy are both TypeScript. Tattle is Swift.' },
-  { verb: 'I build with', items: ['Next.js', 'React', 'React Native', 'Spring Boot', 'Tailwind CSS', 'REST APIs'], proof: 'Kira runs on Next.js, and Ozzy on React Native.' },
-  { verb: 'I ship on', items: ['PostgreSQL', 'MongoDB', 'Redis', 'Docker', 'AWS', 'GitHub Actions', 'Git', 'BullMQ'], proof: 'At Where’s Religion? I migrated MongoDB with no downtime.' },
-  { verb: 'I explore AI with', items: ['LangChain', 'pgvector', 'tree-sitter', 'ts-morph', 'Claude Code', 'Cursor'], proof: 'At Headstarter I built pipelines that read documents.' },
+  { verb: 'I write', items: ['TypeScript', 'Python', 'JavaScript', 'Swift', 'Java', 'C/C++', 'SQL'] },
+  { verb: 'I build with', items: ['Next.js', 'React', 'React Native', 'Spring Boot', 'Tailwind CSS', 'REST APIs'] },
+  { verb: 'I ship on', items: ['PostgreSQL', 'MongoDB', 'Redis', 'Docker', 'AWS', 'GitHub Actions', 'Git', 'BullMQ'] },
+  { verb: 'I explore AI with', items: ['LangChain', 'pgvector', 'tree-sitter', 'ts-morph', 'Claude Code', 'Cursor'] },
 ];
 
 export default function Toolkit() {
@@ -14,10 +14,7 @@ export default function Toolkit() {
       {TOOLS.map(t => (
         <div key={t.verb} className="ty-tools">
           <h3>{t.verb}</h3>
-          <div>
-            <ul>{t.items.map(i => <li key={i}>{i}</li>)}</ul>
-            <p>{t.proof}</p>
-          </div>
+          <ul>{t.items.map(i => <li key={i}>{i}</li>)}</ul>
         </div>
       ))}
     </section>
