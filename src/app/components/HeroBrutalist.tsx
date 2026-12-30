@@ -43,7 +43,7 @@ export default function HeroBrutalist() {
 
         <div className="br-hero-ctas">
           <button type="button" className="br-text-cta" onClick={() => goTo('projects')}>
-            View projects →
+            View projects
           </button>
           <a
             className="br-text-cta"

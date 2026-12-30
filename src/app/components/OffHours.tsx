@@ -102,19 +102,15 @@ export default function OffHours() {
   return (
     <section id="about" className="br-section">
       <div className="br-section-inner">
-        <div className="br-section-label">
-          <span className="br-section-num">03</span>
-        </div>
+        <h2 className="br-section-title">About</h2>
 
-        <h2 className="br-section-title">About.</h2>
-
-        <p style={{ fontSize: 18, lineHeight: 1.7, color: 'var(--br-ink2)', margin: '0 0 40px', maxWidth: 520 }}>
+        <p style={{ fontSize: 'clamp(20px, 2vw, 28px)', lineHeight: 1.4, letterSpacing: '-.015em', color: 'var(--br-ink)', margin: '0 0 56px', maxWidth: '30ch' }}>
           I&rsquo;m either playing pickleball or at the gym. I also love to go on walks around new parks and trails whilst listening to music.
         </p>
 
         <div style={{ opacity: visible ? 1 : 0, transition: 'opacity .22s' }}>
           <p className="br-quote">&ldquo;{q.text}&rdquo;</p>
-          <p className="br-quote-attr">{q.author} — {q.role}</p>
+          <p className="br-quote-attr">{q.author}, {q.role}</p>
         </div>
 
         <SpotifyBrutalist />

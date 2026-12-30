@@ -7,13 +7,10 @@ type Project = {
   n: string;
   visual: VisualId;
   title: string;
-  org: string;
-  badge: string | null;
-  year: string;
+  credit: string;
   hook: string;
   overview: string;
   features: string[];
-  tech: string[];
   stack: { l: string; t: string }[];
   github: string | null;
   live: { href: string; label: string } | null;
@@ -21,7 +18,7 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
-    n: '01', visual: 'tattle', title: 'TATTLE', org: 'PERSONAL', badge: 'COMING TO IPHONE', year: '2026',
+    n: '01', visual: 'tattle', title: 'TATTLE', credit: 'Coming to iPhone.',
     hook: 'The alarm that tells on you.',
     overview: 'A native iOS alarm app that makes it harder to sleep in: if you don\'t prove you\'re awake, it texts a friend you picked. Taken from idea to working app, including onboarding, subscriptions, and a waitlist site.',
     features: [
@@ -30,7 +27,6 @@ const PROJECTS: Project[] = [
       'Sends the friend you picked a text when the clock runs out',
       'Designed the onboarding, subscription flow, and waitlist site',
     ],
-    tech: ['Swift', 'iOS'],
     stack: [
       { l: 'Platform', t: 'Native iOS' },
       { l: 'Language', t: 'Swift' },
@@ -41,7 +37,7 @@ const PROJECTS: Project[] = [
     live:   { href: 'https://tattle.fyi', label: 'Join the waitlist' },
   },
   {
-    n: '02', visual: 'kira', title: 'KIRA', org: 'DEVFEST WASHU 2025', badge: 'TOP 10', year: '2025, REDESIGNED 2026',
+    n: '02', visual: 'kira', title: 'KIRA', credit: 'Top 10 at DevFest WashU 2025. Redesigned in 2026.',
     hook: 'Show where it hurts, find out which doctor to see.',
     overview: 'Tap where it hurts, or say, type or photograph what’s wrong, and Kira tells you which kind of doctor to see and how soon. Built in under 24 hours at DevFest WashU, where it placed Top 10 among 40+ teams. Redesigned in 2026 around a figure that lights up as you talk.',
     features: [
@@ -50,7 +46,6 @@ const PROJECTS: Project[] = [
       'Pivoted mid-hackathon, earning Top 10 among 40+ teams in under 24 hours',
       'Flags emergencies such as chest pain right away, without waiting for the AI',
     ],
-    tech: ['Next.js', 'React', 'TypeScript', 'Gemini API'],
     stack: [
       { l: 'Framework', t: 'Next.js + React' },
       { l: 'Language',  t: 'TypeScript' },
@@ -61,7 +56,7 @@ const PROJECTS: Project[] = [
     live:   null,
   },
   {
-    n: '03', visual: 'ozzy', title: 'OZZY', org: 'HACKSLU 2025', badge: 'MOST INNOVATIVE', year: '2025, REDESIGNED 2026',
+    n: '03', visual: 'ozzy', title: 'OZZY', credit: 'Most Innovative at HackSLU 2025. Redesigned in 2026.',
     hook: 'Helps people with speech difficulties be understood.',
     overview: 'Talk however you talk. Ozzy writes down what you meant and says it out loud. Half the screen is upside down, so the person across from you can read it too. Built in 24 hours at HackSLU, then redesigned in 2026.',
     features: [
@@ -70,7 +65,6 @@ const PROJECTS: Project[] = [
       'Won Most Innovative Project at HackSLU 2025 among 3-person teams in under 24 hours',
       'Cross-platform iOS + Android via React Native & Expo',
     ],
-    tech: ['React Native', 'TypeScript', 'Expo', 'OpenAI API'],
     stack: [
       { l: 'Framework', t: 'React Native & Expo' },
       { l: 'Language',  t: 'TypeScript' },
@@ -131,6 +125,8 @@ export default function WorkBrutalist() {
       const track = trackRef.current;
       if (!el) return;
       const { top, progress } = pinMetrics(el);
+      // Lets each device turn to face you as its project arrives
+      el.style.setProperty('--works-pos', (progress * last).toFixed(4));
       const i = Math.round(progress * last);
       setActive(prev => (prev === i ? prev : i));
       if (track) {
@@ -214,19 +210,8 @@ export default function WorkBrutalist() {
               <article
                 key={p.n}
                 className={`br-works-panel${isOpen ? ' br-works-panel--open' : ''}`}
-                aria-current={active === i ? 'true' : undefined}
+                style={{ ['--i' as string]: i }}
               >
-                <div className="br-works-meta">
-                  <div className="br-works-meta-left">
-                    <span className="br-works-index">{p.n}</span>
-                    <span>{p.org}</span>
-                  </div>
-                  <div className="br-works-meta-left">
-                    {p.badge && <span className="br-works-badge">{p.badge}</span>}
-                    <span>{p.year}</span>
-                  </div>
-                </div>
-
                 <ProjectVisual id={p.visual} />
 
                 <div className="br-works-body">
@@ -237,34 +222,29 @@ export default function WorkBrutalist() {
                   </h2>
 
                   <p className="br-works-hook">{isOpen ? p.overview : p.hook}</p>
-                  <div className="br-works-tech">
-                    {p.tech.map(t => <span key={t}>{t}</span>)}
-                  </div>
+                  <p className="br-works-credit">{p.credit}</p>
 
                   <div className="br-works-detail-clip" inert={!isOpen}>
                     <div className="br-works-detail-clip-inner">
                       <div className="br-works-detail">
-                        {p.features.map((f, fi) => (
-                          <div key={fi} style={{ display: 'flex', gap: 10, marginBottom: 8, alignItems: 'start' }}>
-                            <span style={{ color: 'var(--br-accent)', flexShrink: 0 }}>—</span>
-                            <span style={{ fontSize: 14, lineHeight: 1.55, color: 'var(--br-ink)' }}>{f}</span>
-                          </div>
-                        ))}
-                        <div style={{ marginTop: 16, display: 'grid', gap: 6 }}>
-                          {p.stack.map((r) => (
-                            <div key={r.l} className="br-works-stack-row">
-                              <span style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 11, color: 'var(--br-ink3)' }}>{r.l}</span>
-                              <span style={{ fontSize: 13 }}>{r.t}</span>
+                        <ul className="br-works-features">
+                          {p.features.map(f => <li key={f}>{f}</li>)}
+                        </ul>
+                        <dl className="br-works-specs">
+                          {p.stack.map(r => (
+                            <div key={r.l}>
+                              <dt>{r.l}</dt>
+                              <dd>{r.t}</dd>
                             </div>
                           ))}
-                        </div>
+                        </dl>
                       </div>
                     </div>
                   </div>
 
                   <div className="br-works-actions">
                     <button type="button" className="br-text-cta" onClick={() => toggle(p.n)}>
-                      {isOpen ? 'Close ↑' : 'Read more →'}
+                      {isOpen ? 'Close' : 'Read more'}
                     </button>
                     {p.github && (
                       <a className="br-text-cta" href={p.github} target="_blank" rel="noopener noreferrer">
@@ -277,23 +257,21 @@ export default function WorkBrutalist() {
                       </a>
                     )}
                   </div>
-
-                  <div className="br-works-dots" role="tablist" aria-label="Projects">
-                    {PROJECTS.map((dot, di) => (
-                      <button
-                        key={dot.n}
-                        type="button"
-                        className={`br-works-dot${active === di ? ' br-works-dot--active' : ''}`}
-                        aria-label={`Go to ${dot.title}`}
-                        onClick={() => goToIndex(di)}
-                      />
-                    ))}
-                  </div>
                 </div>
               </article>
             );
           })}
         </div>
+
+        {mode !== 'stack' && (
+          <nav className="br-works-nav" aria-label="Projects">
+            {PROJECTS.map((p, i) => (
+              <button key={p.n} type="button" aria-current={active === i ? 'true' : undefined} onClick={() => goToIndex(i)}>
+                {p.visual[0].toUpperCase() + p.visual.slice(1)}
+              </button>
+            ))}
+          </nav>
+        )}
       </div>
     </section>
   );

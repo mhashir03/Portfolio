@@ -19,7 +19,7 @@ type Track = {
   songUrl?: string;
 };
 
-const mono: React.CSSProperties = { fontFamily: 'var(--font-mono-sp)' };
+const quiet: React.CSSProperties = { fontSize: 14, color: 'var(--br-ink2)' };
 
 export default function SpotifyBrutalist() {
   const [nowPlaying, setNowPlaying] = useState<NowPlaying | null>(null);
@@ -88,8 +88,8 @@ export default function SpotifyBrutalist() {
               <span /><span /><span />
             </span>
           ) : null}
-          <span style={{ ...mono, fontSize: 11, color: 'var(--br-ink3)', letterSpacing: '.09em' }}>
-            {loading ? 'CONNECTING…' : isLive ? 'NOW PLAYING' : hasTrack ? 'PAUSED' : 'NOT PLAYING'}
+          <span style={{ ...quiet }}>
+            {loading ? 'Connecting' : isLive ? 'Now playing' : hasTrack ? 'Paused' : 'Spotify'}
           </span>
         </div>
         <a
@@ -97,9 +97,9 @@ export default function SpotifyBrutalist() {
           href="https://open.spotify.com/user/mooshie77627"
           target="_blank"
           rel="noopener noreferrer"
-          style={{ ...mono, fontSize: 10, color: 'var(--br-ink3)', textDecoration: 'none', letterSpacing: '.06em' }}
+          style={{ ...quiet, textDecoration: 'none' }}
         >
-          PROFILE ↗
+          Profile ↗
         </a>
       </div>
 
@@ -119,7 +119,7 @@ export default function SpotifyBrutalist() {
                 alt=""
                 width={64}
                 height={64}
-                style={{ flexShrink: 0, border: '1px solid var(--br-line)' }}
+                style={{ flexShrink: 0, borderRadius: 6 }}
               />
             ) : (
               <div style={{ width: 64, height: 64, flexShrink: 0, background: 'var(--br-line2)', border: '1px solid var(--br-line)' }} />
@@ -128,7 +128,7 @@ export default function SpotifyBrutalist() {
               <div className="br-spotify-now-title" style={{ fontWeight: 700, fontSize: 15, color: 'var(--br-ink)', marginBottom: 4, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', transition: 'color var(--transition-fast)' }}>
                 {nowPlaying!.title}
               </div>
-              <div style={{ ...mono, fontSize: 11, color: 'var(--br-ink3)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <div style={{ ...quiet, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {nowPlaying!.artist}
               </div>
             </div>
@@ -145,7 +145,7 @@ export default function SpotifyBrutalist() {
           ) : null}
         </a>
       ) : !loading ? (
-        <p style={{ ...mono, fontSize: 11, color: 'var(--br-ink3)', margin: '0 0 24px', letterSpacing: '.04em' }}>
+        <p style={{ ...quiet, margin: '0 0 24px' }}>
           Nothing playing right now.
         </p>
       ) : null}
@@ -154,8 +154,8 @@ export default function SpotifyBrutalist() {
       {topTracks.length > 0 && (
         <>
           <div style={{ borderTop: '1px solid var(--br-line2)', paddingTop: 18, marginBottom: 14 }}>
-            <span style={{ ...mono, fontSize: 10, color: 'var(--br-accent)', letterSpacing: '.1em' }}>
-              TOP THIS MONTH
+            <span style={{ ...quiet }}>
+              Top this month
             </span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -178,19 +178,19 @@ export default function SpotifyBrutalist() {
                   borderBottom: i < topTracks.length - 1 ? '1px solid var(--br-line2)' : 'none',
                 }}
               >
-                <span style={{ ...mono, fontSize: 10, color: 'var(--br-ink3)' }}>
-                  {String(i + 1).padStart(2, '0')}
+                <span style={{ ...quiet }}>
+                  {i + 1}
                 </span>
                 {track.albumImageUrl ? (
-                  <img src={track.albumImageUrl} alt="" width={32} height={32} style={{ border: '1px solid var(--br-line2)' }} />
+                  <img src={track.albumImageUrl} alt="" width={32} height={32} style={{ borderRadius: 4 }} />
                 ) : (
                   <div style={{ width: 32, height: 32, background: 'var(--br-line2)' }} />
                 )}
                 <div style={{ minWidth: 0 }}>
-                  <div className="br-spotify-track-title" style={{ fontSize: 13, fontWeight: 600, color: 'var(--br-ink)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', transition: 'color var(--transition-fast)' }}>
+                  <div className="br-spotify-track-title" style={{ fontSize: 15, fontWeight: 600, color: 'var(--br-ink)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', transition: 'color var(--transition-fast)' }}>
                     {track.title}
                   </div>
-                  <div style={{ ...mono, fontSize: 10, color: 'var(--br-ink3)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <div style={{ ...quiet, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {track.artist}
                   </div>
                 </div>

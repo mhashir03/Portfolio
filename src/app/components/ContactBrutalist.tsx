@@ -36,11 +36,7 @@ export default function ContactBrutalist() {
   return (
     <section id="contact" className="br-section" style={{ paddingBottom: 120 }}>
       <div className="br-section-inner">
-        <div className="br-section-label">
-          <span className="br-section-num">05</span>
-        </div>
-
-        <h2 className="br-section-title">Contact.</h2>
+        <h2 className="br-section-title">Contact</h2>
 
         {email ? (
           <button
