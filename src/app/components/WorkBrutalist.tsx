@@ -41,46 +41,7 @@ const PROJECTS: Project[] = [
     live:   { href: 'https://tattle.fyi', label: 'Join the waitlist' },
   },
   {
-    n: '02', visual: 'devgraph', title: 'DEVGRAPH', org: 'PERSONAL', badge: null, year: '2026',
-    hook: 'AI-powered repository intelligence.',
-    overview: 'AI-powered repository intelligence platform for importing GitHub repos and generating commit-pinned architecture graphs, hybrid code search, PR impact analysis, and citation-backed repo chat. Built as a TypeScript monorepo with Next.js, PostgreSQL, Redis, Docker, and BullMQ.',
-    features: [
-      'Built commit-pinned code graphs for TypeScript and JavaScript repos via tree-sitter and ts-morph with 95%+ symbol resolution',
-      'Architected BullMQ pipeline with Redis, SSE progress streaming, immutable snapshots, and reverse-reachability PR analysis',
-      'Built hybrid search using PostgreSQL full-text search, pgvector embeddings, and reciprocal rank fusion',
-      'Implemented citation-backed repo chat and documentation flows with deterministic analysis first, no LLM required',
-    ],
-    tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Redis', 'Docker'],
-    stack: [
-      { l: 'Frontend', t: 'Next.js 15 + React' },
-      { l: 'Analysis', t: 'tree-sitter + ts-morph' },
-      { l: 'Data',     t: 'PostgreSQL + pgvector' },
-      { l: 'Pipeline', t: 'BullMQ + Redis + SSE' },
-    ],
-    github: 'https://github.com/mhashir03/DevGraph',
-    live:   null,
-  },
-  {
-    n: '03', visual: 'politic', title: 'OPEN POLITIC', org: 'FALL 2025', badge: null, year: '2025',
-    hook: 'Search and explore U.S. legislation.',
-    overview: 'Full-stack platform for searching and exploring U.S. legislation. Led Scrum ceremonies for a 5-person team while developing the Next.js/React frontend and integrating Congress.gov REST APIs.',
-    features: [
-      'Led Scrum ceremonies for a 5-person team while developing the Next.js/React frontend using Trello',
-      'Integrated Congress.gov REST APIs powering real-time policy search and filtering',
-      'Containerized application with Docker and collaborated on backend integration and deployment workflows',
-    ],
-    tech: ['Next.js', 'Spring Boot', 'MongoDB', 'Docker'],
-    stack: [
-      { l: 'Frontend', t: 'Next.js + React' },
-      { l: 'Backend',  t: 'Spring Boot' },
-      { l: 'Database', t: 'MongoDB' },
-      { l: 'DevOps',   t: 'Docker + CI/CD' },
-    ],
-    github: 'https://github.com/ngup1/PolicyMe',
-    live:   null,
-  },
-  {
-    n: '04', visual: 'kira', title: 'KIRA', org: 'DEVFEST WASHU 2025', badge: 'TOP 10', year: '2025',
+    n: '02', visual: 'kira', title: 'KIRA', org: 'DEVFEST WASHU 2025', badge: 'TOP 10', year: '2025',
     hook: 'AI medical triage. Top 10 at DevFest WashU.',
     overview: 'AI-powered medical triage web app built with Next.js, React, and Gemini API. Responsive frontend with voice input and real-time AI symptom analysis — pivoted mid-hackathon to earn Top 10 among 40+ teams in under 24 hours.',
     features: [
@@ -100,7 +61,7 @@ const PROJECTS: Project[] = [
     live:   null,
   },
   {
-    n: '05', visual: 'ozzy', title: 'OZZY', org: 'HACKSLU 2025', badge: 'MOST INNOVATIVE', year: '2025',
+    n: '03', visual: 'ozzy', title: 'OZZY', org: 'HACKSLU 2025', badge: 'MOST INNOVATIVE', year: '2025',
     hook: 'Speech accessibility. Most Innovative at HackSLU.',
     overview: 'React Native app built in 24 hours that helps users with speech difficulties communicate. Designed the complete frontend, brand identity, and logo, with secure Whisper API integration for real-time speech processing.',
     features: [
@@ -120,7 +81,7 @@ const PROJECTS: Project[] = [
     live:   { href: 'https://devpost.com/software/ozzy', label: 'Devpost' },
   },
   {
-    n: '06', visual: 'recoil', title: 'RECOIL SCRIPT', org: 'PERSONAL', badge: null, year: '2023',
+    n: '04', visual: 'recoil', title: 'RECOIL SCRIPT', org: 'PERSONAL', badge: null, year: '2023',
     hook: 'Hardware-timed mouse automation in Lua.',
     overview: 'Lua macro for Logitech G HUB that interfaces with hardware API for precise, consistent mouse movement automation. Event-driven architecture with millisecond-level timing, Caps Lock toggle, and multi-input detection.',
     features: [

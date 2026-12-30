@@ -3184,8 +3184,6 @@ html[data-br-theme][data-works-snap="on"] {
 }
 
 .br-works-stage--tattle { background: #FFD23F; }
-.br-works-stage--devgraph { background: #2C1730; color: #F6F0F3; }
-.br-works-stage--politic { background: #D9D3F2; color: #2C1730; }
 .br-works-stage--kira { background: #FF9DAE; }
 .br-works-stage--ozzy { background: #5271FF; }
 .br-works-stage--recoil { background: var(--br-accent); color: #2C1730; }
@@ -3288,102 +3286,6 @@ html[data-br-theme][data-works-snap="on"] {
   right: 6cqw;
   bottom: 7cqh;
 }
-
-.br-graph,
-.br-bill {
-  position: absolute;
-  inset: 0;
-  box-sizing: border-box;
-  padding: clamp(16px, 6cqw, 40px);
-  display: flex;
-  flex-direction: column;
-  gap: clamp(10px, 4cqh, 28px);
-}
-
-.br-graph-canvas {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-}
-
-.br-graph-canvas svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.br-graph-canvas path {
-  fill: none;
-  stroke: rgba(246, 240, 243, .28);
-  stroke-width: 1px;
-  vector-effect: non-scaling-stroke;
-  transition: stroke .2s ease;
-}
-
-.br-graph-canvas path.is-hit {
-  stroke: #FF7CC3;
-  stroke-width: 2px;
-}
-
-.br-graph-node {
-  position: absolute;
-  transform: translateY(-50%);
-  padding: 5px 7px;
-  border: 0;
-  background: #2C1730;
-  color: rgba(246, 240, 243, .72);
-  font-family: var(--font-mono-sp);
-  font-size: clamp(9px, 1.9cqw, 13px);
-  line-height: 1.2;
-  cursor: pointer;
-  transition: color .2s ease, background .2s ease;
-}
-
-.br-graph-node.is-hit { color: #FF7CC3; }
-.br-graph-node.is-picked { background: #FF7CC3; color: #2C1730; }
-.br-graph-node:focus-visible { outline: 2px solid #F6F0F3; outline-offset: 2px; }
-
-.br-bill p { margin: 0; }
-
-.br-bill-id {
-  font-weight: 900;
-  font-size: min(17cqw, 20cqh);
-  line-height: .85;
-  letter-spacing: -.05em;
-}
-
-.br-bill-name {
-  font-weight: 700;
-  font-size: clamp(15px, 3.4cqw, 24px);
-}
-
-.br-bill ol {
-  flex: 1;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.br-bill li {
-  display: grid;
-  grid-template-columns: minmax(92px, 24cqw) 1fr;
-  align-items: baseline;
-  border-top: 1px solid rgba(44, 23, 48, .35);
-  padding-top: clamp(4px, 1.4cqh, 12px);
-  font-size: clamp(13px, 2.9cqw, 19px);
-}
-
-.br-bill li span {
-  font-family: var(--font-mono-sp);
-  font-size: clamp(10px, 1.8cqw, 12px);
-}
-
-.br-bill li:last-child { font-weight: 800; }
 
 .br-recoil {
   position: absolute;
