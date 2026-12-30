@@ -64,22 +64,22 @@ function TattleVisual() {
   );
 }
 
-/* ── Kira and Ozzy: what each weekend build won ──────────── */
+/* ── Kira and Ozzy: the real apps, run from their repos ──── */
 
 function KiraVisual() {
   return (
-    <div className="br-poster">
-      <p className="br-poster-lead">Top<span>10</span></p>
-      <p className="br-poster-note">Out of 40+ teams at DevFest WashU 2025, after changing the idea halfway through.</p>
+    <div className="br-stage-web">
+      <img className="br-web-shot" src="/projects/kira-desktop.webp" alt="Kira on desktop: a form for describing symptoms, with coloured lines leading to ten hospital departments" loading="lazy" draggable={false} />
+      <img className="br-web-shot" src="/projects/kira-sign.webp" alt="Kira’s answer: a large pink sign with an arrow that says Dermatologist, see one this week" loading="lazy" draggable={false} />
     </div>
   );
 }
 
 function OzzyVisual() {
   return (
-    <div className="br-poster">
-      <img className="br-poster-logo" src="/projects/ozzy-logo.svg" alt="Ozzy logo: two interlocking rings" loading="lazy" draggable={false} />
-      <p className="br-poster-note">Most Innovative at HackSLU 2025. App, name, and logo made in 24 hours.</p>
+    <div className="br-stage-phones br-stage-phones--pair">
+      <Phone src="/projects/ozzy-listening.webp" alt="Ozzy listening: a bright yellow screen that says Take your time" />
+      <Phone src="/projects/ozzy-message.webp" alt="Ozzy showing a sentence in huge white letters on blue, with a Say it button" />
     </div>
   );
 }
