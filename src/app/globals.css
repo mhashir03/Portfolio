@@ -2742,7 +2742,8 @@ html[data-br-theme][data-works-snap="on"] {
   justify-content: space-between;
   padding: 22px 28px;
   pointer-events: none;
-  background: transparent;
+  /* Text fades out as it scrolls under the menu */
+  background: linear-gradient(var(--br-bg) 72%, transparent);
   font-family: var(--font-archivo);
 }
 
@@ -3433,6 +3434,9 @@ html[data-br-theme][data-works-snap="on"] {
 .br-section-title {
   grid-column: 1;
   grid-row: 1 / span 20;
+  align-self: start;
+  position: sticky;
+  top: 80px;
   font-weight: 900;
   font-size: clamp(32px, 4vw, 68px);
   line-height: .9;
@@ -3635,6 +3639,7 @@ html[data-br-theme][data-works-snap="on"] {
   }
 
   .br-section-title {
+    position: static;
     font-size: clamp(32px, 11vw, 56px);
     margin-bottom: 32px;
   }
