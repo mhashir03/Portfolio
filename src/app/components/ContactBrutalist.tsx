@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 
-function buildEmail(): string {
+export function buildEmail(): string {
   const local = String.fromCharCode(109, 104, 97, 115, 104, 105, 114, 48, 51, 49, 56);
   const domain = String.fromCharCode(103, 109, 97, 105, 108, 46, 99, 111, 109);
   return `${local}${String.fromCharCode(64)}${domain}`;
@@ -15,7 +15,7 @@ I came across your work and would love to connect. I have something in mind and 
 
 Looking forward to hearing from you.`;
 
-function buildMailto(email: string): string {
+export function buildMailto(email: string): string {
   return `mailto:${email}?subject=${encodeURIComponent(MAIL_SUBJECT)}&body=${encodeURIComponent(MAIL_BODY)}`;
 }
 
