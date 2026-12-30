@@ -41,8 +41,8 @@ const PROJECTS: Project[] = [
     live:   { href: 'https://tattle.fyi', label: 'Join the waitlist' },
   },
   {
-    n: '02', visual: 'kira', title: 'KIRA', org: 'DEVFEST WASHU 2025', badge: 'TOP 10', year: '2025',
-    hook: 'AI medical triage. Top 10 at DevFest WashU.',
+    n: '02', visual: 'kira', title: 'KIRA', org: 'DEVFEST WASHU 2025', badge: null, year: '2025',
+    hook: 'Say your symptoms, find out which doctor to see.',
     overview: 'AI-powered medical triage web app built with Next.js, React, and Gemini API. Responsive frontend with voice input and real-time AI symptom analysis — pivoted mid-hackathon to earn Top 10 among 40+ teams in under 24 hours.',
     features: [
       'Built AI-powered medical triage application using Next.js, React, and Gemini API',
@@ -61,8 +61,8 @@ const PROJECTS: Project[] = [
     live:   null,
   },
   {
-    n: '03', visual: 'ozzy', title: 'OZZY', org: 'HACKSLU 2025', badge: 'MOST INNOVATIVE', year: '2025',
-    hook: 'Speech accessibility. Most Innovative at HackSLU.',
+    n: '03', visual: 'ozzy', title: 'OZZY', org: 'HACKSLU 2025', badge: null, year: '2025',
+    hook: 'Helps people with speech difficulties be understood.',
     overview: 'React Native app built in 24 hours that helps users with speech difficulties communicate. Designed the complete frontend, brand identity, and logo, with secure Whisper API integration for real-time speech processing.',
     features: [
       'Designed the complete React Native frontend and created Ozzy\'s brand identity and logo',
