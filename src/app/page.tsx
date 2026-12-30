@@ -1,10 +1,10 @@
 import NavBrutalist     from './components/NavBrutalist';
 import HeroBrutalist    from './components/HeroBrutalist';
 import WorkBrutalist    from './components/WorkBrutalist';
-import TrackRecord      from './components/TrackRecord';
-import OffHours         from './components/OffHours';
-import StackBrutalist   from './components/StackBrutalist';
-import ContactBrutalist from './components/ContactBrutalist';
+import WorkHistory      from './components/WorkHistory';
+import AboutMe          from './components/AboutMe';
+import Toolkit          from './components/Toolkit';
+import SayHello         from './components/SayHello';
 import FooterBrutalist  from './components/FooterBrutalist';
 
 export default function Home() {
@@ -13,10 +13,10 @@ export default function Home() {
       <NavBrutalist />
       <HeroBrutalist />
       <WorkBrutalist />
-      <TrackRecord />
-      <OffHours />
-      <StackBrutalist />
-      <ContactBrutalist />
+      <WorkHistory />
+      <AboutMe />
+      <Toolkit />
+      <SayHello />
       <FooterBrutalist />
     </>
   );
