@@ -1,10 +1,47 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import ProjectVisual, { type VisualId } from './ProjectVisuals';
 
-const PROJECTS = [
+type Project = {
+  n: string;
+  visual: VisualId;
+  title: string;
+  org: string;
+  badge: string | null;
+  year: string;
+  hook: string;
+  overview: string;
+  features: string[];
+  tech: string[];
+  stack: { l: string; t: string }[];
+  github: string | null;
+  live: { href: string; label: string } | null;
+};
+
+const PROJECTS: Project[] = [
   {
-    n: '01', title: 'DEVGRAPH', org: 'PERSONAL', badge: null, year: '2026',
+    n: '01', visual: 'tattle', title: 'TATTLE', org: 'PERSONAL', badge: 'COMING TO IPHONE', year: '2026',
+    hook: 'The alarm that tells on you.',
+    overview: 'A native iOS alarm app that makes it harder to sleep in: if you don\'t prove you\'re awake, it texts a friend you picked. Taken from idea to working app, including onboarding, subscriptions, and a waitlist site.',
+    features: [
+      'Built a native iPhone app in Swift, from the alarm itself to the streak calendar',
+      'Designed a hold-to-prove-it wake-up flow, since one sleepy tap is too easy to fake',
+      'Sends the friend you picked a text when the clock runs out',
+      'Designed the onboarding, subscription flow, and waitlist site',
+    ],
+    tech: ['Swift', 'iOS'],
+    stack: [
+      { l: 'Platform', t: 'Native iOS' },
+      { l: 'Language', t: 'Swift' },
+      { l: 'Model',    t: 'Subscription' },
+      { l: 'Site',     t: 'tattle.fyi' },
+    ],
+    github: null,
+    live:   { href: 'https://tattle.fyi', label: 'Join the waitlist' },
+  },
+  {
+    n: '02', visual: 'devgraph', title: 'DEVGRAPH', org: 'PERSONAL', badge: null, year: '2026',
     hook: 'AI-powered repository intelligence.',
     overview: 'AI-powered repository intelligence platform for importing GitHub repos and generating commit-pinned architecture graphs, hybrid code search, PR impact analysis, and citation-backed repo chat. Built as a TypeScript monorepo with Next.js, PostgreSQL, Redis, Docker, and BullMQ.',
     features: [
@@ -21,10 +58,10 @@ const PROJECTS = [
       { l: 'Pipeline', t: 'BullMQ + Redis + SSE' },
     ],
     github: 'https://github.com/mhashir03/DevGraph',
-    live:   null as string | null,
+    live:   null,
   },
   {
-    n: '02', title: 'OPEN POLITIC', org: 'FALL 2025', badge: null, year: '2025',
+    n: '03', visual: 'politic', title: 'OPEN POLITIC', org: 'FALL 2025', badge: null, year: '2025',
     hook: 'Search and explore U.S. legislation.',
     overview: 'Full-stack platform for searching and exploring U.S. legislation. Led Scrum ceremonies for a 5-person team while developing the Next.js/React frontend and integrating Congress.gov REST APIs.',
     features: [
@@ -43,7 +80,7 @@ const PROJECTS = [
     live:   null,
   },
   {
-    n: '03', title: 'KIRA', org: 'DEVFEST WASHU 2025', badge: 'TOP 10', year: '2025',
+    n: '04', visual: 'kira', title: 'KIRA', org: 'DEVFEST WASHU 2025', badge: 'TOP 10', year: '2025',
     hook: 'AI medical triage. Top 10 at DevFest WashU.',
     overview: 'AI-powered medical triage web app built with Next.js, React, and Gemini API. Responsive frontend with voice input and real-time AI symptom analysis — pivoted mid-hackathon to earn Top 10 among 40+ teams in under 24 hours.',
     features: [
@@ -63,7 +100,7 @@ const PROJECTS = [
     live:   null,
   },
   {
-    n: '04', title: 'OZZY', org: 'HACKSLU 2025', badge: 'MOST INNOVATIVE', year: '2025',
+    n: '05', visual: 'ozzy', title: 'OZZY', org: 'HACKSLU 2025', badge: 'MOST INNOVATIVE', year: '2025',
     hook: 'Speech accessibility. Most Innovative at HackSLU.',
     overview: 'React Native app built in 24 hours that helps users with speech difficulties communicate. Designed the complete frontend, brand identity, and logo, with secure Whisper API integration for real-time speech processing.',
     features: [
@@ -80,10 +117,10 @@ const PROJECTS = [
       { l: 'Audio',     t: 'Expo AV & Expo Speech' },
     ],
     github: 'https://github.com/mhashir03/Ozzy',
-    live:   null,
+    live:   { href: 'https://devpost.com/software/ozzy', label: 'Devpost' },
   },
   {
-    n: '05', title: 'RECOIL SCRIPT', org: 'PERSONAL', badge: null, year: '2023',
+    n: '06', visual: 'recoil', title: 'RECOIL SCRIPT', org: 'PERSONAL', badge: null, year: '2023',
     hook: 'Hardware-timed mouse automation in Lua.',
     overview: 'Lua macro for Logitech G HUB that interfaces with hardware API for precise, consistent mouse movement automation. Event-driven architecture with millisecond-level timing, Caps Lock toggle, and multi-input detection.',
     features: [
@@ -249,64 +286,68 @@ export default function WorkBrutalist() {
                   </div>
                 </div>
 
-                <h2 className="br-works-title">
-                  <button type="button" onClick={() => toggle(p.n)} aria-expanded={isOpen}>
-                    {p.title}
-                  </button>
-                </h2>
+                <ProjectVisual id={p.visual} />
 
-                <p className="br-works-hook">{isOpen ? p.overview : p.hook}</p>
-                <div className="br-works-tech">
-                  {p.tech.map(t => <span key={t}>{t}</span>)}
-                </div>
+                <div className="br-works-body">
+                  <h2 className="br-works-title">
+                    <button type="button" onClick={() => toggle(p.n)} aria-expanded={isOpen}>
+                      {p.title}
+                    </button>
+                  </h2>
 
-                <div className="br-works-detail-clip" inert={!isOpen}>
-                  <div className="br-works-detail-clip-inner">
-                    <div className="br-works-detail">
-                      {p.features.map((f, fi) => (
-                        <div key={fi} style={{ display: 'flex', gap: 10, marginBottom: 8, alignItems: 'start' }}>
-                          <span style={{ color: 'var(--br-accent)', flexShrink: 0 }}>—</span>
-                          <span style={{ fontSize: 14, lineHeight: 1.55, color: 'var(--br-ink)' }}>{f}</span>
-                        </div>
-                      ))}
-                      <div style={{ marginTop: 16, display: 'grid', gap: 6 }}>
-                        {p.stack.map((r) => (
-                          <div key={r.l} className="br-works-stack-row">
-                            <span style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 11, color: 'var(--br-ink3)' }}>{r.l}</span>
-                            <span style={{ fontSize: 13 }}>{r.t}</span>
+                  <p className="br-works-hook">{isOpen ? p.overview : p.hook}</p>
+                  <div className="br-works-tech">
+                    {p.tech.map(t => <span key={t}>{t}</span>)}
+                  </div>
+
+                  <div className="br-works-detail-clip" inert={!isOpen}>
+                    <div className="br-works-detail-clip-inner">
+                      <div className="br-works-detail">
+                        {p.features.map((f, fi) => (
+                          <div key={fi} style={{ display: 'flex', gap: 10, marginBottom: 8, alignItems: 'start' }}>
+                            <span style={{ color: 'var(--br-accent)', flexShrink: 0 }}>—</span>
+                            <span style={{ fontSize: 14, lineHeight: 1.55, color: 'var(--br-ink)' }}>{f}</span>
                           </div>
                         ))}
+                        <div style={{ marginTop: 16, display: 'grid', gap: 6 }}>
+                          {p.stack.map((r) => (
+                            <div key={r.l} className="br-works-stack-row">
+                              <span style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 11, color: 'var(--br-ink3)' }}>{r.l}</span>
+                              <span style={{ fontSize: 13 }}>{r.t}</span>
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
 
-                <div className="br-works-actions">
-                  <button type="button" className="br-text-cta" onClick={() => toggle(p.n)}>
-                    {isOpen ? 'Close ↑' : 'Read more →'}
-                  </button>
-                  {p.github && (
-                    <a className="br-text-cta" href={p.github} target="_blank" rel="noopener noreferrer">
-                      GitHub ↗
-                    </a>
-                  )}
-                  {p.live && (
-                    <a className="br-text-cta" href={p.live} target="_blank" rel="noopener noreferrer">
-                      Live ↗
-                    </a>
-                  )}
-                </div>
+                  <div className="br-works-actions">
+                    <button type="button" className="br-text-cta" onClick={() => toggle(p.n)}>
+                      {isOpen ? 'Close ↑' : 'Read more →'}
+                    </button>
+                    {p.github && (
+                      <a className="br-text-cta" href={p.github} target="_blank" rel="noopener noreferrer">
+                        GitHub ↗
+                      </a>
+                    )}
+                    {p.live && (
+                      <a className="br-text-cta" href={p.live.href} target="_blank" rel="noopener noreferrer">
+                        {p.live.label} ↗
+                      </a>
+                    )}
+                  </div>
 
-                <div className="br-works-dots" role="tablist" aria-label="Projects">
-                  {PROJECTS.map((dot, di) => (
-                    <button
-                      key={dot.n}
-                      type="button"
-                      className={`br-works-dot${active === di ? ' br-works-dot--active' : ''}`}
-                      aria-label={`Go to ${dot.title}`}
-                      onClick={() => goToIndex(di)}
-                    />
-                  ))}
+                  <div className="br-works-dots" role="tablist" aria-label="Projects">
+                    {PROJECTS.map((dot, di) => (
+                      <button
+                        key={dot.n}
+                        type="button"
+                        className={`br-works-dot${active === di ? ' br-works-dot--active' : ''}`}
+                        aria-label={`Go to ${dot.title}`}
+                        onClick={() => goToIndex(di)}
+                      />
+                    ))}
+                  </div>
                 </div>
               </article>
             );
