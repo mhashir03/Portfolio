@@ -3449,25 +3449,22 @@ html[data-br-theme][data-works-snap="on"] {
 .ty-music li span { color: var(--br-ink2); }
 .ty-music a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 
-/* Drawings: charcoal straight on the page. Multiply lets the paper become the page. */
-.ty-section .ty-hang {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: 28px;
-  row-gap: clamp(120px, 15vw, 260px);
-  align-items: start;
-  padding-block: clamp(32px, 5vw, 96px) clamp(40px, 6vw, 110px);
+/* "draw" opens the page into the gallery */
+.ty-section .ty-draw {
+  font-weight: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: .055em;
+  text-underline-offset: .13em;
+  text-decoration-color: var(--br-accent);
 }
 
-.ty-hang button { display: block; width: 100%; cursor: zoom-in; }
-.ty-hang img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
-.ty-hang li:nth-child(1) { grid-column: 3 / 11; }
-.ty-hang li:nth-child(2) { grid-column: 1 / 6; }
-.ty-hang li:nth-child(3) { grid-column: 8 / 12; margin-top: clamp(80px, 14vw, 240px); }
-.ty-hang li:nth-child(4) { grid-column: 2 / 6; margin-top: clamp(40px, 6vw, 110px); }
-.ty-hang li:nth-child(5) { grid-column: 7 / 13; }
+.ty-draw:hover { text-decoration-thickness: .1em; }
 
-.ty-viewer {
+/* Charcoal straight on the page. Multiply lets the paper become the page. */
+.ty-gallery {
   width: 100vw;
   height: 100dvh;
   max-width: none;
@@ -3476,39 +3473,61 @@ html[data-br-theme][data-works-snap="on"] {
   padding: 0;
   border: 0;
   overflow: hidden;
-  background: var(--br-bg);
+  background: transparent;
   color: var(--br-ink);
   font-family: var(--font-archivo);
+  font-size: 15px;
+  line-height: 1.5;
 }
 
-.ty-viewer button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-.ty-viewer button:focus-visible { outline: 2px solid var(--br-ink); outline-offset: 4px; }
-.ty-stage { height: 100%; overflow: hidden; }
-.ty-stage button { display: grid; grid-template: 100% / 100%; place-items: center; box-sizing: border-box; width: 100%; height: 100%; padding: 36px 28px 84px; cursor: zoom-in; }
+.ty-gallery::backdrop { background: none; }
+.ty-gallery:focus { outline: none; }
+.ty-gallery--shown { background: var(--br-bg); overflow-y: auto; }
+.ty-gallery[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.ty-gallery > canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ty-gallery:not(.ty-gallery--shown) > :not(canvas) { visibility: hidden; }
+
+.ty-gallery :is(h2, p, ul) { margin: 0; padding: 0; list-style: none; }
+.ty-gallery h2 { font-size: 16px; font-weight: 500; }
+.ty-gallery button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.ty-gallery button:focus-visible { outline: 2px solid var(--br-ink); outline-offset: 6px; }
+
+.ty-gallery > :is(header, footer) { display: flex; align-items: center; gap: 28px; padding: 12px 28px; font-size: 16px; transition: opacity .3s; z-index: 1; }
+.ty-gallery > header { justify-content: space-between; min-height: 44px; }
+.ty-gallery > :is(header, footer) button { min-height: 44px; font-weight: 500; }
+.ty-gallery > :is(header, footer) button:hover { text-decoration: underline; text-underline-offset: 5px; }
+.ty-gallery > footer { position: absolute; inset: auto 0 0; }
+.ty-gallery > footer p { display: flex; flex-wrap: wrap; gap: 0 24px; margin-right: auto; }
+.ty-gallery p span + span { color: var(--br-ink2); }
+.ty-hush:not(:focus-within) { opacity: 0; }
+
+/* Widths follow the real sheets, so the drawings hang to scale */
+.ty-gallery .ty-wall {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  align-self: center;
+  gap: clamp(28px, 5vw, 96px);
+  padding: 24px clamp(28px, 6vw, 120px) 72px;
+}
+
+.ty-wall li { flex: 0 1 calc(var(--in) * min(4.1vw, 8.6svh)); min-width: 0; }
+.ty-wall button { display: block; width: 100%; cursor: zoom-in; }
+.ty-wall img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; transition: opacity .4s; }
+@media (hover: hover) { .ty-wall:has(button:hover) button:not(:hover) img { opacity: .45; } }
+.ty-wall p { position: relative; height: 4.5em; margin-top: 18px; font-size: 14px; }
+.ty-wall p span { display: block; white-space: nowrap; }
+.ty-gallery--shown .ty-wall--fresh li { animation: ty-settle .9s cubic-bezier(.22, 1, .36, 1) backwards; }
+@keyframes ty-settle { from { opacity: 0; } }
+
+.ty-stage { position: absolute; inset: 0; overflow: hidden; }
+.ty-stage button { display: grid; grid-template: 100% / 100%; place-items: center; box-sizing: border-box; width: 100%; height: 100%; padding: 64px 28px 72px; cursor: zoom-in; }
 .ty-stage button:focus-visible { outline-offset: -6px; }
 .ty-stage img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; mix-blend-mode: multiply; }
 .ty-stage--near { overflow: auto; scrollbar-width: none; }
 .ty-stage--near::-webkit-scrollbar { display: none; }
 .ty-stage--near button { grid-template: auto / auto; width: max-content; min-width: 100%; height: auto; min-height: 100%; padding: 0; cursor: zoom-out; }
 .ty-stage--near img { width: max(1600px, 135vw); height: auto; max-width: none; max-height: none; }
-
-.ty-viewer nav {
-  position: absolute;
-  inset: auto 28px 16px;
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  font-size: 16px;
-  pointer-events: none;
-  transition: opacity .3s;
-}
-
-.ty-viewer nav > * { pointer-events: auto; }
-.ty-viewer nav p { margin: 0 auto 0 0; color: var(--br-ink2); }
-.ty-viewer nav button { min-height: 44px; font-weight: 500; }
-.ty-viewer nav button:hover { text-decoration: underline; text-underline-offset: 5px; }
-.ty-stage--near + nav { opacity: 0; }
-.ty-stage--near + nav:focus-within { opacity: 1; }
 
 ::view-transition-group(drawing) { mix-blend-mode: multiply; animation-duration: .6s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
 ::view-transition-old(drawing), ::view-transition-new(drawing) { height: 100%; object-fit: contain; }
@@ -3580,16 +3599,13 @@ html[data-br-theme][data-works-snap="on"] {
   .ty-detail p:last-child { padding-bottom: 24px; }
   .ty-tools { row-gap: 10px; padding: 24px 0 26px; }
   .ty-tools ul { gap: 2px 20px; }
-  .ty-section .ty-hang { column-gap: 0; row-gap: 88px; }
-  .ty-section .ty-hang li { margin-top: 0; }
-  .ty-hang li:nth-child(1) { grid-column: 1 / 13; }
-  .ty-hang li:nth-child(2) { grid-column: 1 / 11; }
-  .ty-hang li:nth-child(3) { grid-column: 4 / 13; }
-  .ty-hang li:nth-child(4) { grid-column: 1 / 10; }
-  .ty-hang li:nth-child(5) { grid-column: 2 / 13; }
-  .ty-stage button { padding: 28px 16px 84px; }
+  .ty-gallery > :is(header, footer) { padding: 10px 20px; gap: 20px; }
+  .ty-gallery > footer p { display: block; font-size: 14px; }
+  .ty-gallery > footer p span { display: block; }
+  .ty-gallery .ty-wall { flex-wrap: wrap; align-self: start; justify-content: space-between; gap: 40px 24px; padding: 28px 20px 48px; }
+  .ty-wall li { flex: 0 0 calc(var(--in) * 11vw); }
+  .ty-stage button { padding: 64px 16px 100px; }
   .ty-stage--near button { padding: 0; }
-  .ty-viewer nav { inset-inline: 20px; gap: 22px; }
   .ty-music li a { grid-template-columns: 52px minmax(0, 1fr); gap: 0 16px; }
   .ty-music li img { grid-row: span 2; }
   .ty-music li strong { align-self: end; }
@@ -3599,6 +3615,7 @@ html[data-br-theme][data-works-snap="on"] {
 
 @media (prefers-reduced-motion: reduce) {
   .ty-detail { transition: none; }
+  .ty-gallery--shown .ty-wall--fresh li { animation: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 

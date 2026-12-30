@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { openDrawings } from './Drawings';
 
 export default function AboutMe() {
   const text = useRef<HTMLParagraphElement>(null);
@@ -29,7 +30,9 @@ export default function AboutMe() {
     <section id="about" className="ty-section">
       <h2 className="ty-title">Hi, I’m Hashir</h2>
       <p ref={text} className="ty-statement">
-        {say('I’m a software engineer and a part-time artist. I draw portraits in charcoal, play tennis and go to the gym. I also love walking around new parks and trails, listening to music.')}
+        {say('I’m a software engineer and a part-time artist. I')}
+        <button type="button" className="ty-draw" aria-haspopup="dialog" onClick={e => openDrawings(e.currentTarget)}><span data-w>draw</span></button>{' '}
+        {say('portraits in charcoal, play tennis and go to the gym. I also love walking around new parks and trails, listening to music.')}
       </p>
     </section>
   );

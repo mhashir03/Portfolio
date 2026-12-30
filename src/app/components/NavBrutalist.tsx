@@ -1,12 +1,13 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { openDrawings } from './Drawings';
 
 const LINKS = [
   { href: '#projects', label: 'Projects' },
   { href: '#experience', label: 'Experience' },
   { href: '#about', label: 'About' },
-  { href: '#art', label: 'Drawings' },
+  { href: '#drawings', label: 'Drawings' },
   { href: '#contact', label: 'Contact' },
 ];
 
@@ -74,6 +75,7 @@ export default function NavBrutalist() {
                 onClick={(event) => {
                   event.preventDefault();
                   setOpen(false);
+                  if (href === '#drawings') return openDrawings(event.currentTarget);
                   document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }}
               >
