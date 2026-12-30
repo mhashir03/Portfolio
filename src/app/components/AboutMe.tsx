@@ -1,27 +1,8 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-
-type Track = { title?: string; artist?: string; albumImageUrl?: string; songUrl?: string };
-type Song = Track & { isPlaying: boolean };
-
-function useSpotify() {
-  const [song, setSong] = useState<Song | null>(null);
-  const [top, setTop] = useState<Track[]>([]);
-  useEffect(() => {
-    let alive = true;
-    const get = (url: string) => fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null);
-    const load = () => get('/api/spotify').then(d => { if (alive && d) setSong(d); });
-    load();
-    get('/api/spotify/top-tracks').then(d => { if (alive && d?.success && d.topTracks) setTop(d.topTracks); });
-    const timer = window.setInterval(load, 5000);
-    return () => { alive = false; window.clearInterval(timer); };
-  }, []);
-  return { song, top };
-}
+import React, { useEffect, useRef } from 'react';
 
 export default function AboutMe() {
-  const { song, top } = useSpotify();
   const text = useRef<HTMLParagraphElement>(null);
 
   // Each word reaches full strength as the paragraph rises through the screen
@@ -50,31 +31,6 @@ export default function AboutMe() {
       <p ref={text} className="ty-statement">
         {say('I’m a software engineer and a part-time artist. I draw portraits in charcoal, play tennis and go to the gym. I also love walking around new parks and trails, listening to music.')}
       </p>
-
-      {(song?.title || top.length > 0) && (
-        <div className="ty-music">
-          {song?.title && (
-            <div className="ty-song">
-              {song.albumImageUrl && <img src={song.albumImageUrl} alt="" width={96} height={96} />}
-              <p>
-                {song.isPlaying ? 'Playing right now' : 'Last played'}
-                <a href={song.songUrl} target="_blank" rel="noopener noreferrer">{song.title}</a>
-                <span>{song.artist}</span>
-              </p>
-            </div>
-          )}
-          {top.length > 0 && (
-            <div>
-              <h3>On repeat this month</h3>
-              <ol>
-                {top.map(t => (
-                  <li key={`${t.title}-${t.artist}`}><a href={t.songUrl} target="_blank" rel="noopener noreferrer">{t.title}</a><span>{t.artist}</span></li>
-                ))}
-              </ol>
-            </div>
-          )}
-        </div>
-      )}
     </section>
   );
 }
