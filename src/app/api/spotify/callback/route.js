@@ -8,6 +8,9 @@ const CLIENT_SECRET = process.env.SPOTIFY_CLIENT_SECRET;
 const REDIRECT_URI = process.env.SPOTIFY_REDIRECT_URI || 'http://127.0.0.1:3000/api/spotify/callback';
 const TOKEN_ENDPOINT = 'https://accounts.spotify.com/api/token';
 
+const escapeHtml = (value) =>
+  String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 export async function GET(request) {
   const searchParams = request.nextUrl.searchParams;
   const code = searchParams.get('code');
@@ -45,7 +48,7 @@ export async function GET(request) {
         <body>
           <h1>Authentication Error</h1>
           <div class="container">
-            <p class="error">Error: ${error}</p>
+            <p class="error">Error: ${escapeHtml(error)}</p>
             <p><a href="/api/spotify/auth">Try again</a></p>
           </div>
         </body>
@@ -181,7 +184,7 @@ export async function GET(request) {
                 <li>Restart your development server</li>
               </ol>
               
-              <p><a href="/api/spotify/test" class="button">Test Connection</a></p>
+              <p><a href="/api/spotify" class="button">Test Connection</a></p>
             </div>
           </body>
         </html>
@@ -229,7 +232,7 @@ export async function GET(request) {
           <body>
             <h1>Error Exchanging Code</h1>
             <div class="container">
-              <p class="error">Error: ${error.message}</p>
+              <p class="error">Error: ${escapeHtml(error.message)}</p>
               <p>Make sure <code>SPOTIFY_CLIENT_ID</code> and <code>SPOTIFY_CLIENT_SECRET</code> are set in your <code>.env.local</code> file.</p>
               <p><a href="/api/spotify/auth">Try again</a></p>
             </div>
@@ -299,13 +302,13 @@ export async function GET(request) {
           <p><span class="success">✓</span> Authorization code received successfully.</p>
           
           <p>Your authorization code is:</p>
-          <div class="auth-code">${code}</div>
+          <div class="auth-code">${escapeHtml(code)}</div>
           
           <p>Follow these steps to get your refresh token:</p>
           <ol>
             <li>
               Use this code with the curl command:
-              <pre><code>curl -H "Authorization: Basic BASE64_ENCODED_CLIENT_ID_AND_SECRET" -d grant_type=authorization_code -d code=${code} -d redirect_uri=${REDIRECT_URI} https://accounts.spotify.com/api/token</code></pre>
+              <pre><code>curl -H "Authorization: Basic BASE64_ENCODED_CLIENT_ID_AND_SECRET" -d grant_type=authorization_code -d code=${escapeHtml(code)} -d redirect_uri=${REDIRECT_URI} https://accounts.spotify.com/api/token</code></pre>
               <p>To encode CLIENT_ID:CLIENT_SECRET in Base64:</p>
               <pre><code>echo -n "YOUR_CLIENT_ID:YOUR_CLIENT_SECRET" | base64</code></pre>
               <p>Or use an <a href="https://www.base64encode.org/" target="_blank" style="color: #58a6ff;">online Base64 encoder</a></p>
