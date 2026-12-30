@@ -42,8 +42,8 @@ const PROJECTS: Project[] = [
   },
   {
     n: '02', visual: 'kira', title: 'KIRA', org: 'DEVFEST WASHU 2025', badge: 'TOP 10', year: '2025, REDESIGNED 2026',
-    hook: 'Say what’s wrong, find out which doctor to see.',
-    overview: 'Say, type or photograph what’s wrong, and Kira points you to the right kind of doctor and how soon to go. Built in under 24 hours at DevFest WashU, where it placed Top 10 among 40+ teams. Redesigned in 2026 around the coloured lines hospitals paint on their floors.',
+    hook: 'Show where it hurts, find out which doctor to see.',
+    overview: 'Tap where it hurts, or say, type or photograph what’s wrong, and Kira tells you which kind of doctor to see and how soon. Built in under 24 hours at DevFest WashU, where it placed Top 10 among 40+ teams. Redesigned in 2026 around a figure that lights up as you talk.',
     features: [
       'Built AI-powered medical triage application using Next.js, React, and Gemini API',
       'Takes voice, typing or a photo, and calls Gemini from the server so the key stays private',
@@ -63,7 +63,7 @@ const PROJECTS: Project[] = [
   {
     n: '03', visual: 'ozzy', title: 'OZZY', org: 'HACKSLU 2025', badge: 'MOST INNOVATIVE', year: '2025, REDESIGNED 2026',
     hook: 'Helps people with speech difficulties be understood.',
-    overview: 'Talk however you talk. Ozzy writes down what you meant in huge type, says it out loud, and flips the screen so the person across from you can read it. Built in 24 hours at HackSLU, then redesigned in 2026.',
+    overview: 'Talk however you talk. Ozzy writes down what you meant and says it out loud. Half the screen is upside down, so the person across from you can read it too. Built in 24 hours at HackSLU, then redesigned in 2026.',
     features: [
       'Designed the complete React Native frontend and created Ozzy\'s brand identity and logo',
       'Learns the names and places you use, and keeps ready-made phrases that work offline',

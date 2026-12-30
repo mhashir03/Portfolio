@@ -3180,12 +3180,13 @@ html[data-br-theme][data-works-snap="on"] {
   overflow: hidden;
   min-width: 0;
   min-height: 0;
+  border-radius: 28px;
   color: #1D1512;
 }
 
-.br-works-stage--tattle { background: #FFD23F; }
-.br-works-stage--kira { background: #FF9DAE; }
-.br-works-stage--ozzy { background: #BFC8F2; }
+.br-works-stage--tattle { background: #FBEDC4; }
+.br-works-stage--kira { background: #F5F2F7; }
+.br-works-stage--ozzy { background: #DFE4F8; }
 
 .br-stage-phones {
   --phone-h: min(86cqh, 150cqw);
@@ -3197,19 +3198,20 @@ html[data-br-theme][data-works-snap="on"] {
   gap: 5cqw;
 }
 
-.br-stage-phones--pair { --phone-h: min(84cqh, 84cqw); }
+/* Ozzy was recorded at 390 x 800, slightly wider than an iPhone screen */
+.br-stage-phones--browser .br-phone { aspect-ratio: 390 / 800; }
 
-/* Browser captures are 390 x 800, slightly wider than an iPhone screen */
-.br-stage-phones--pair .br-phone { aspect-ratio: 390 / 800; }
+.br-phone { aspect-ratio: 390 / 800; }
 
 .br-phone {
   height: var(--phone-h);
   aspect-ratio: 1206 / 2622;
   flex: none;
   box-sizing: border-box;
-  border: calc(var(--phone-h) * .012) solid #1D1512;
-  border-radius: calc(var(--phone-h) * .062);
-  background: #1D1512;
+  border: calc(var(--phone-h) * .008) solid #26222B;
+  border-radius: calc(var(--phone-h) * .064);
+  background: #26222B;
+  box-shadow: 0 calc(var(--phone-h) * .035) calc(var(--phone-h) * .09) calc(var(--phone-h) * -.03) rgb(48 36 60 / .38);
   overflow: hidden;
 }
 
@@ -3238,39 +3240,41 @@ html[data-br-theme][data-works-snap="on"] {
 
 .br-video-toggle {
   position: absolute;
-  right: 0;
-  bottom: 0;
+  top: 14px;
+  right: 14px;
   z-index: 2;
-  padding: 12px 14px;
+  padding: 12px 16px;
   border: 0;
-  background: #1D1512;
-  color: #fff;
-  font: 700 13px/1 var(--font-archivo);
+  border-radius: 99px;
+  background: rgb(255 255 255 / .82);
+  color: #1D1512;
+  font: 600 13px/1 var(--font-archivo);
   cursor: pointer;
 }
 
+.br-video-toggle:hover { background: #fff; }
 .br-video-toggle:focus-visible { outline: 2px solid #1D1512; outline-offset: 3px; }
 
-.br-stage-web {
-  --shot-w: min(80cqw, 88cqh);
+.br-stage-bare {
   position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  inset: 3cqh 2cqw 0;
 }
 
-.br-web-shot {
-  width: var(--shot-w);
-  height: auto;
-  border: 2px solid #1D1512;
-  transform: translateX(-4cqw);
+.br-stage-bare video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mask-image: linear-gradient(#000 95%, transparent), linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+  mask-composite: intersect;
 }
 
-.br-web-shot + .br-web-shot {
-  margin-top: -2cqh;
-  transform: translateX(4cqw);
+.br-stage-line {
+  position: absolute;
+  inset: auto 0;
+  top: 22cqh;
+  width: 100%;
+  height: 34cqh;
 }
 
 @media (max-width: 900px) {

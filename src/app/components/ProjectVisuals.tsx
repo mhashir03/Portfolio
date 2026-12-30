@@ -2,25 +2,14 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 
-/* ── Shared ──────────────────────────────────────────────── */
-
-function Phone({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
-  return (
-    <div className={`br-phone ${className}`}>
-      <img src={src} alt={alt} loading="lazy" draggable={false} />
-    </div>
-  );
-}
-
-/* ── Tattle: real app recording, plays only while on screen ─ */
-
-function TattleVisual() {
-  const videoRef = useRef<HTMLVideoElement>(null);
+/* Every clip is a recording of the real app. It plays only while on screen. */
+function useClip() {
+  const ref = useRef<HTMLVideoElement>(null);
   const stoppedByVisitor = useRef(false);
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
-    const video = videoRef.current;
+    const video = ref.current;
     if (!video) return;
     stoppedByVisitor.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const observer = new IntersectionObserver(([entry]) => {
@@ -32,55 +21,79 @@ function TattleVisual() {
   }, []);
 
   function toggle() {
-    const video = videoRef.current;
+    const video = ref.current;
     if (!video) return;
     stoppedByVisitor.current = !video.paused;
     if (video.paused) video.play().catch(() => { /* poster stays */ });
     else video.pause();
   }
 
+  return { ref, playing, setPlaying, toggle };
+}
+
+type ClipProps = { name: string; label: string; children: (video: React.ReactNode) => React.ReactNode };
+
+function Clip({ name, label, children }: ClipProps) {
+  const { ref, playing, setPlaying, toggle } = useClip();
   return (
-    <div className="br-stage-phones">
-      <Phone className="br-phone--back br-phone--left" src="/projects/tattle-home.webp" alt="Tattle home screen with a 6:30 alarm set" />
-      <Phone className="br-phone--back br-phone--right" src="/projects/tattle-told.webp" alt="Tattle screen reading: Maya knows" />
-      <div className="br-phone br-phone--front">
+    <>
+      {children(
         <video
-          ref={videoRef}
+          ref={ref}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
-          src="/projects/tattle-demo.mp4"
-          poster="/projects/tattle-poster.webp"
+          src={`/projects/${name}-demo.mp4`}
+          poster={`/projects/${name}-poster.webp`}
           muted
           loop
           playsInline
           preload="none"
-          aria-label="Screen recording of a Tattle practice alarm: it rings, you hold to prove you're awake, and a friend is told if you don't"
+          aria-label={label}
         />
-      </div>
-      <button type="button" className="br-video-toggle" onClick={toggle}>
-        {playing ? 'Pause' : 'Play'}
-      </button>
-    </div>
+      )}
+      <button type="button" className="br-video-toggle" onClick={toggle}>{playing ? 'Pause' : 'Play'}</button>
+    </>
   );
 }
 
-/* ── Kira and Ozzy: the real apps, run from their repos ──── */
+function TattleVisual() {
+  return (
+    <Clip name="tattle" label="Screen recording of a Tattle practice alarm: it rings, you hold to prove you're awake, and a friend is told if you don't">
+      {(video) => (
+        <div className="br-stage-phones">
+          <div className="br-phone br-phone--back br-phone--left"><img src="/projects/tattle-home.webp" alt="Tattle home screen with a 6:30 alarm set" loading="lazy" draggable={false} /></div>
+          <div className="br-phone br-phone--back br-phone--right"><img src="/projects/tattle-told.webp" alt="Tattle screen reading: Maya knows" loading="lazy" draggable={false} /></div>
+          <div className="br-phone br-phone--front">{video}</div>
+        </div>
+      )}
+    </Clip>
+  );
+}
 
+/* No frame: the stage is the same colour as the app, so the figure stands in the page. */
 function KiraVisual() {
   return (
-    <div className="br-stage-web">
-      <img className="br-web-shot" src="/projects/kira-desktop.webp" alt="Kira on desktop: a form for describing symptoms, with coloured lines leading to ten hospital departments" loading="lazy" draggable={false} />
-      <img className="br-web-shot" src="/projects/kira-sign.webp" alt="Kira’s answer: a large pink sign with an arrow that says Dermatologist, see one this week" loading="lazy" draggable={false} />
-    </div>
+    <Clip name="kira" label="Screen recording of Kira with a sample answer: someone types that their right knee is swollen, the knee lights up on a figure made of dots, and Kira says to see an orthopedist this week">
+      {(video) => <div className="br-stage-bare">{video}</div>}
+    </Clip>
   );
 }
 
 function OzzyVisual() {
   return (
-    <div className="br-stage-phones br-stage-phones--pair">
-      <Phone src="/projects/ozzy-listening.webp" alt="Ozzy listening: a bright yellow screen that says Take your time" />
-      <Phone src="/projects/ozzy-message.webp" alt="Ozzy showing a sentence in huge white letters on blue, with a Say it button" />
-    </div>
+    <Clip name="ozzy" label="Screen recording of Ozzy with a sample sentence: a rough line moves while someone talks, smooths out, and becomes the words Could I get an oat milk latte, please, shown both ways up for two people">
+      {(video) => (
+        <div className="br-stage-phones br-stage-phones--browser">
+          {/* The app's own voice line, carried on past the phone */}
+          <svg className="br-stage-line" viewBox="0 0 1000 200" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <path d="M0 96C120 20 210 20 330 100S560 190 680 100 890 10 1000 84" stroke="#5271FF" strokeOpacity=".22" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+            <path d="M0 120C110 190 220 180 340 100S570 24 690 104 890 180 1000 124" stroke="#5271FF" strokeOpacity=".4" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+            <path d="M0 104C130 60 230 20 340 96S560 178 690 92 900 40 1000 104" stroke="#5271FF" strokeWidth="3" vectorEffect="non-scaling-stroke" />
+          </svg>
+          <div className="br-phone br-phone--front">{video}</div>
+        </div>
+      )}
+    </Clip>
   );
 }
 
