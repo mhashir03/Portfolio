@@ -40,7 +40,6 @@ export default function SayHello() {
         </button>
         <a href="https://www.linkedin.com/in/mhashir03/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         <a href="https://github.com/mhashir03" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="/Muhammad_Hashir_Resume.pdf" download>Resume</a>
       </div>
     </section>
   );

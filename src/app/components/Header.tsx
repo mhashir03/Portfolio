@@ -97,14 +97,6 @@ const Header = () => {
             >
               Experience
             </button>
-            <a 
-              href="/Muhammad_Hashir_Resume.pdf" 
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-secondary"
-            >
-              Resume
-            </a>
           </div>
         </div>
         

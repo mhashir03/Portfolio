@@ -47,11 +47,11 @@ export default function HeroBrutalist() {
           </button>
           <a
             className="br-text-cta"
-            href="/Muhammad_Hashir_Resume.pdf"
+            href="https://www.linkedin.com/in/mhashir03/"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Resume ↗
+            LinkedIn ↗
           </a>
         </div>
       </div>
