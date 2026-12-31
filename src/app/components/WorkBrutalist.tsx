@@ -9,9 +9,8 @@ type Project = {
   title: string;
   credit: string;
   hook: string;
-  overview: string;
-  features: string[];
-  stack: { l: string; t: string }[];
+  points: { lead: string; text: string }[];
+  stack: string;
   github: string | null;
   live: { href: string; label: string } | null;
 };
@@ -20,57 +19,36 @@ const PROJECTS: Project[] = [
   {
     n: '01', visual: 'tattle', title: 'TATTLE', credit: 'Coming to iPhone.',
     hook: 'The alarm that tells on you.',
-    overview: 'A native iOS alarm app that makes it harder to sleep in: if you don\'t prove you\'re awake, it texts a friend you picked. Taken from idea to working app, including onboarding, subscriptions, and a waitlist site.',
-    features: [
-      'Built a native iPhone app in Swift, from the alarm itself to the streak calendar',
-      'Designed a hold-to-prove-it wake-up flow, since one sleepy tap is too easy to fake',
-      'Sends the friend you picked a text when the clock runs out',
-      'Designed the onboarding, subscription flow, and waitlist site',
+    points: [
+      { lead: 'Hold to prove it.', text: 'One sleepy tap won’t do. You have to hold the screen.' },
+      { lead: 'Real stakes.', text: 'Run out the clock and a friend you picked gets a text.' },
+      { lead: 'Built end to end.', text: 'I made the iPhone app, the server behind the texts, and the waitlist site.' },
     ],
-    stack: [
-      { l: 'Platform', t: 'Native iOS' },
-      { l: 'Language', t: 'Swift' },
-      { l: 'Model',    t: 'Subscription' },
-      { l: 'Site',     t: 'tattle.fyi' },
-    ],
+    stack: 'SwiftUI, AlarmKit, StoreKit, TypeScript, Cloudflare Workers',
     github: null,
     live:   { href: 'https://tattle.fyi', label: 'Join the waitlist' },
   },
   {
-    n: '02', visual: 'kira', title: 'KIRA', credit: 'Top 10 at DevFest WashU 2025. Redesigned in 2026.',
+    n: '02', visual: 'kira', title: 'KIRA', credit: 'Top 10 at DevFest WashU 2025.',
     hook: 'Show where it hurts, find out which doctor to see.',
-    overview: 'Tap where it hurts, or say, type or photograph what’s wrong, and Kira tells you which kind of doctor to see and how soon. Built in under 24 hours at DevFest WashU, where it placed Top 10 among 40+ teams. Redesigned in 2026 around a figure that lights up as you talk.',
-    features: [
-      'Built AI-powered medical triage application using Next.js, React, and Gemini API',
-      'Takes voice, typing or a photo, and calls Gemini from the server so the key stays private',
-      'Pivoted mid-hackathon, earning Top 10 among 40+ teams in under 24 hours',
-      'Flags emergencies such as chest pain right away, without waiting for the AI',
+    points: [
+      { lead: 'Any way you like.', text: 'Tap a body, talk, type or send a photo.' },
+      { lead: 'Emergencies first.', text: 'Signs like chest pain are flagged right away, without waiting for the AI.' },
+      { lead: 'Top 10 of 40+ teams.', text: 'Built in under 24 hours, after changing ideas mid-hackathon.' },
     ],
-    stack: [
-      { l: 'Framework', t: 'Next.js + React' },
-      { l: 'Language',  t: 'TypeScript' },
-      { l: 'AI',        t: 'Google Gemini API' },
-      { l: 'Voice',     t: 'Web Speech API' },
-    ],
+    stack: 'Next.js, React, TypeScript, Gemini API',
     github: 'https://github.com/mhashir03/Kira',
     live:   null,
   },
   {
-    n: '03', visual: 'ozzy', title: 'OZZY', credit: 'Most Innovative at HackSLU 2025. Redesigned in 2026.',
+    n: '03', visual: 'ozzy', title: 'OZZY', credit: 'Most Innovative at HackSLU 2025.',
     hook: 'Helps people with speech difficulties be understood.',
-    overview: 'Talk however you talk. Ozzy writes down what you meant and says it out loud. Half the screen is upside down, so the person across from you can read it too. Built in 24 hours at HackSLU, then redesigned in 2026.',
-    features: [
-      'Designed the complete React Native frontend and created Ozzy\'s brand identity and logo',
-      'Learns the names and places you use, and keeps ready-made phrases that work offline',
-      'Won Most Innovative Project at HackSLU 2025 among 3-person teams in under 24 hours',
-      'Cross-platform iOS + Android via React Native & Expo',
+    points: [
+      { lead: 'Talk your way.', text: 'Ozzy writes down what you meant and says it out loud.' },
+      { lead: 'Made for two.', text: 'Half the screen is upside down, so the person across can read it too.' },
+      { lead: 'Won Most Innovative.', text: 'Three of us built it in 24 hours. I designed the whole app, brand and logo.' },
     ],
-    stack: [
-      { l: 'Framework', t: 'React Native & Expo' },
-      { l: 'Language',  t: 'TypeScript' },
-      { l: 'Speech AI', t: 'OpenAI transcription' },
-      { l: 'Audio',     t: 'Expo Audio & Expo Speech' },
-    ],
+    stack: 'React Native, Expo, TypeScript, OpenAI',
     github: 'https://github.com/mhashir03/Ozzy',
     live:   { href: 'https://devpost.com/software/ozzy', label: 'Devpost' },
   },
@@ -221,23 +199,16 @@ export default function WorkBrutalist() {
                     </button>
                   </h2>
 
-                  <p className="br-works-hook">{isOpen ? p.overview : p.hook}</p>
+                  <p className="br-works-hook">{p.hook}</p>
                   <p className="br-works-credit">{p.credit}</p>
 
                   <div className="br-works-detail-clip" inert={!isOpen}>
                     <div className="br-works-detail-clip-inner">
                       <div className="br-works-detail">
                         <ul className="br-works-features">
-                          {p.features.map(f => <li key={f}>{f}</li>)}
+                          {p.points.map(f => <li key={f.lead}><strong>{f.lead}</strong> {f.text}</li>)}
                         </ul>
-                        <dl className="br-works-specs">
-                          {p.stack.map(r => (
-                            <div key={r.l}>
-                              <dt>{r.l}</dt>
-                              <dd>{r.t}</dd>
-                            </div>
-                          ))}
-                        </dl>
+                        <p className="br-works-made">Made with {p.stack}</p>
                       </div>
                     </div>
                   </div>

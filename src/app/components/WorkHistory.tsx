@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 
 const ROLES = [
-  { org: 'Leidos', role: 'Software Engineer', when: 'Aug 2026 to now', story: 'My job right now. Ask me about it.' },
+  { org: 'Leidos', role: 'Software Engineer', when: 'Aug 2026 to now', story: 'I built a platform from scratch that finds what changed between documents, cutting manual review from 320 hours to 29.' },
   { org: 'The Health App', role: 'Software Developer', when: 'Jan to May 2026', story: 'Three of us built tools that help patients understand their health. I shipped tested features that work in several languages.' },
   { org: 'Saint Louis University', role: 'Teaching Assistant, Operating Systems', when: 'Aug to Dec 2025', story: 'I held weekly office hours for 28 students and graded over 500 labs and assignments in C.' },
   { org: 'Where’s Religion?', role: 'Software Developer', when: 'Aug to Dec 2025', story: 'I built cross-platform features for more than 1,000 people, set up CI/CD, and migrated MongoDB with no downtime.' },

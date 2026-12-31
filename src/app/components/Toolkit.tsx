@@ -1,10 +1,11 @@
 import React from 'react';
 
 const TOOLS = [
-  { verb: 'I write', items: ['TypeScript', 'Python', 'JavaScript', 'Swift', 'Java', 'C/C++', 'SQL'] },
-  { verb: 'I build with', items: ['Next.js', 'React', 'React Native', 'Spring Boot', 'Tailwind CSS', 'REST APIs'] },
-  { verb: 'I ship on', items: ['PostgreSQL', 'MongoDB', 'Redis', 'Docker', 'AWS', 'GitHub Actions', 'Git', 'BullMQ'] },
-  { verb: 'I explore AI with', items: ['LangChain', 'pgvector', 'tree-sitter', 'ts-morph', 'Claude Code', 'Cursor'] },
+  { verb: 'I write', items: ['Python', 'TypeScript', 'JavaScript', 'Java', 'Swift', 'C/C++', 'SQL'] },
+  { verb: 'I build with', items: ['Next.js', 'Node.js', 'Vue', 'React', 'React Native'] },
+  { verb: 'I ship on', items: ['PostgreSQL', 'MongoDB', 'Redis', 'Docker', 'AWS', 'Git'] },
+  { verb: 'I work in', items: ['Cursor', 'Claude Code', 'Claude Skills', 'GitLab', 'Jira', 'Confluence'] },
+  { verb: 'I explore AI with', items: ['MCP', 'RAG', 'Agentic workflows', 'Context engineering', 'Agent skills'] },
 ];
 
 export default function Toolkit() {
