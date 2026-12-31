@@ -4,14 +4,15 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { zoomThroughWord } from './zoomThroughWord';
 
-/* Each drawing is public/art/{name}.webp, plus a 1000px wide {name}-1000.webp.
+/* Newest first: add a new drawing at the top.
+   Each drawing is public/art/{name}.webp, plus a 1000px wide {name}-1000.webp.
    `size` is the Strathmore sheet, height first. `inches` is how wide the pictured part is, so the wall is to scale. */
 const DRAWINGS = [
   { name: 'shoulder', w: 1600, h: 2433, inches: 3.96, size: '6 × 4 in', date: 'December 13, 2026', alt: 'Charcoal portrait of a person with long dark hair looking back over one shoulder' },
-  { name: 'gaze', w: 1600, h: 1702, inches: 2.87, size: '5 × 3.5 in', date: 'November 4, 2026', alt: 'Charcoal portrait of a person with long curly hair looking straight ahead' },
+  { name: 'light', w: 1600, h: 2476, inches: 3.96, size: '6 × 4 in', date: 'December 5, 2026', alt: 'Charcoal portrait of a face emerging from deep shadow, lit from the front' },
   { name: 'cat', w: 2400, h: 1521, inches: 5.5, size: '4 × 6 in', date: 'December 1, 2026', alt: 'Charcoal drawing of a sleeping person with a kitten curled against their face' },
   { name: 'shadow', w: 1600, h: 2245, inches: 2.65, size: '6 × 4 in', date: 'November 17, 2026', alt: 'Charcoal portrait of a person with half their face in shadow' },
-  { name: 'light', w: 1600, h: 2476, inches: 3.96, size: '6 × 4 in', date: 'December 5, 2026', alt: 'Charcoal portrait of a face emerging from deep shadow, lit from the front' },
+  { name: 'gaze', w: 1600, h: 1702, inches: 2.87, size: '5 × 3.5 in', date: 'November 4, 2026', alt: 'Charcoal portrait of a person with long curly hair looking straight ahead' },
 ];
 
 const HASH = '#drawings';
