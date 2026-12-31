@@ -4,53 +4,75 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import ProjectVisual, { type VisualId } from './ProjectVisuals';
 
 type Project = {
+  n: string;
   visual: VisualId;
   title: string;
   credit: string;
   hook: string;
-  /** The one choice that made the app what it is */
-  idea: string;
-  why: string[];
-  part: string;
-  old?: boolean;
-  links: { href: string; label: string }[];
+  overview: string;
+  features: string[];
+  stack: { l: string; t: string }[];
+  github: string | null;
+  live: { href: string; label: string } | null;
 };
 
 const PROJECTS: Project[] = [
   {
-    visual: 'tattle', title: 'Tattle', credit: 'Coming to iPhone.',
+    n: '01', visual: 'tattle', title: 'TATTLE', credit: 'Coming to iPhone.',
     hook: 'The alarm that tells on you.',
-    idea: 'One tap is too easy to fake.',
-    why: [
-      'Anyone can hit a button half asleep. So Tattle makes you hold the screen while three lines light up: my eyes are open, I’m sitting up, I’m awake. Let go early and the clock dozes off again.',
-      'If time runs out, a friend you picked gets a text.',
+    overview: 'A native iOS alarm app that makes it harder to sleep in: if you don\'t prove you\'re awake, it texts a friend you picked. Taken from idea to working app, including onboarding, subscriptions, and a waitlist site.',
+    features: [
+      'Built a native iPhone app in Swift, from the alarm itself to the streak calendar',
+      'Designed a hold-to-prove-it wake-up flow, since one sleepy tap is too easy to fake',
+      'Sends the friend you picked a text when the clock runs out',
+      'Designed the onboarding, subscription flow, and waitlist site',
     ],
-    part: 'I designed and built all of it, from the iPhone app in Swift to the subscriptions and the waitlist site.',
-    links: [{ href: 'https://tattle.fyi', label: 'Join the waitlist' }],
+    stack: [
+      { l: 'Platform', t: 'Native iOS' },
+      { l: 'Language', t: 'Swift' },
+      { l: 'Model',    t: 'Subscription' },
+      { l: 'Site',     t: 'tattle.fyi' },
+    ],
+    github: null,
+    live:   { href: 'https://tattle.fyi', label: 'Join the waitlist' },
   },
   {
-    visual: 'kira', title: 'Kira', credit: 'Top 10 of 40+ teams at DevFest WashU 2025. Redesigned in 2026.',
+    n: '02', visual: 'kira', title: 'KIRA', credit: 'Top 10 at DevFest WashU 2025. Redesigned in 2026.',
     hook: 'Show where it hurts, find out which doctor to see.',
-    idea: 'Pointing is easier than describing.',
-    why: [
-      'The first version opened with a microphone and asked you to describe your symptoms. Now it opens with a body. Tap where it hurts, or talk, and the spot lights up so you can see you were understood.',
-      'Chest pain never waits for the AI. Kira checks for emergencies itself and tells you to call 911 right away.',
+    overview: 'Tap where it hurts, or say, type or photograph what’s wrong, and Kira tells you which kind of doctor to see and how soon. Built in under 24 hours at DevFest WashU, where it placed Top 10 among 40+ teams. Redesigned in 2026 around a figure that lights up as you talk.',
+    features: [
+      'Built AI-powered medical triage application using Next.js, React, and Gemini API',
+      'Takes voice, typing or a photo, and calls Gemini from the server so the key stays private',
+      'Pivoted mid-hackathon, earning Top 10 among 40+ teams in under 24 hours',
+      'Flags emergencies such as chest pain right away, without waiting for the AI',
     ],
-    part: 'Our team built the first version in under 24 hours, with Next.js and the Gemini API.',
-    old: true,
-    links: [{ href: 'https://github.com/mhashir03/Kira', label: 'GitHub' }],
+    stack: [
+      { l: 'Framework', t: 'Next.js + React' },
+      { l: 'Language',  t: 'TypeScript' },
+      { l: 'AI',        t: 'Google Gemini API' },
+      { l: 'Voice',     t: 'Web Speech API' },
+    ],
+    github: 'https://github.com/mhashir03/Kira',
+    live:   null,
   },
   {
-    visual: 'ozzy', title: 'Ozzy', credit: 'Most Innovative at HackSLU 2025. Redesigned in 2026.',
+    n: '03', visual: 'ozzy', title: 'OZZY', credit: 'Most Innovative at HackSLU 2025. Redesigned in 2026.',
     hook: 'Helps people with speech difficulties be understood.',
-    idea: 'A conversation has two sides.',
-    why: [
-      'Ozzy writes down what you meant and says it out loud. Half the screen is upside down, so you can set the phone between you and the person across can read along.',
-      'The line is your voice: rough while you talk, smooth once Ozzy has your words.',
+    overview: 'Talk however you talk. Ozzy writes down what you meant and says it out loud. Half the screen is upside down, so the person across from you can read it too. Built in 24 hours at HackSLU, then redesigned in 2026.',
+    features: [
+      'Designed the complete React Native frontend and created Ozzy\'s brand identity and logo',
+      'Learns the names and places you use, and keeps ready-made phrases that work offline',
+      'Won Most Innovative Project at HackSLU 2025 among 3-person teams in under 24 hours',
+      'Cross-platform iOS + Android via React Native & Expo',
     ],
-    part: 'I designed the React Native app, its look and its logo, on a team of three with 24 hours to build it.',
-    old: true,
-    links: [{ href: 'https://github.com/mhashir03/Ozzy', label: 'GitHub' }, { href: 'https://devpost.com/software/ozzy', label: 'Devpost' }],
+    stack: [
+      { l: 'Framework', t: 'React Native & Expo' },
+      { l: 'Language',  t: 'TypeScript' },
+      { l: 'Speech AI', t: 'OpenAI transcription' },
+      { l: 'Audio',     t: 'Expo Audio & Expo Speech' },
+    ],
+    github: 'https://github.com/mhashir03/Ozzy',
+    live:   { href: 'https://devpost.com/software/ozzy', label: 'Devpost' },
   },
 ];
 
@@ -80,8 +102,7 @@ export default function WorkBrutalist() {
   const [mode, setMode] = useState<Mode>('pin');
   const [cssPan, setCssPan] = useState(false);
   const [active, setActive] = useState(0);
-  const [expanded, setExpanded] = useState<VisualId | null>(null);
-  const [showOld, setShowOld] = useState<VisualId | null>(null);
+  const [expanded, setExpanded] = useState<string | null>(null);
   const last = PROJECTS.length - 1;
 
   useEffect(() => {
@@ -148,7 +169,6 @@ export default function WorkBrutalist() {
     if (mode === 'stack') return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-      if ((event.target as HTMLElement).closest?.('input')) return;
       const el = pinRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
@@ -161,9 +181,8 @@ export default function WorkBrutalist() {
     return () => window.removeEventListener('keydown', onKey);
   }, [active, goToIndex, mode]);
 
-  function toggle(id: VisualId) {
-    setExpanded(prev => (prev === id ? null : id));
-    setShowOld(null);
+  function toggle(n: string) {
+    setExpanded(prev => (prev === n ? null : n));
   }
 
   return (
@@ -176,7 +195,7 @@ export default function WorkBrutalist() {
       {mode !== 'stack' && (
         <div className="br-works-snaps" aria-hidden="true">
           {PROJECTS.map(p => (
-            <div key={p.visual} className="br-works-snap" />
+            <div key={p.n} className="br-works-snap" />
           ))}
         </div>
       )}
@@ -186,42 +205,57 @@ export default function WorkBrutalist() {
           className={`br-works-track${cssPan && mode === 'pin' ? ' br-works-track--css' : ''}`}
         >
           {PROJECTS.map((p, i) => {
-            const isOpen = expanded === p.visual;
-            const isOld = showOld === p.visual;
+            const isOpen = expanded === p.n;
             return (
               <article
-                key={p.visual}
-                className={`br-works-panel${isOpen ? ' br-works-panel--open' : ''}${isOld ? ' br-works-panel--old' : ''}`}
+                key={p.n}
+                className={`br-works-panel${isOpen ? ' br-works-panel--open' : ''}`}
                 style={{ ['--i' as string]: i }}
-                inert={mode === 'pin' && active !== i}
               >
-                <ProjectVisual id={p.visual} old={isOld} />
+                <ProjectVisual id={p.visual} />
 
                 <div className="br-works-body">
-                  <h2 className="br-works-title">{p.title}</h2>
-                  <p className="br-works-hook">{p.hook}</p>
+                  <h2 className="br-works-title">
+                    <button type="button" onClick={() => toggle(p.n)} aria-expanded={isOpen}>
+                      {p.title}
+                    </button>
+                  </h2>
+
+                  <p className="br-works-hook">{isOpen ? p.overview : p.hook}</p>
                   <p className="br-works-credit">{p.credit}</p>
 
                   <div className="br-works-detail-clip" inert={!isOpen}>
-                    <div className="br-works-detail">
-                      <h3>{p.idea}</h3>
-                      {p.why.map(w => <p key={w}>{w}</p>)}
-                      <p>{p.part}</p>
-                      {p.old && (
-                        <button type="button" className="br-text-cta" onClick={() => setShowOld(isOld ? null : p.visual)}>
-                          {isOld ? 'Back to the 2026 version' : 'See the 2025 version'}
-                        </button>
-                      )}
+                    <div className="br-works-detail-clip-inner">
+                      <div className="br-works-detail">
+                        <ul className="br-works-features">
+                          {p.features.map(f => <li key={f}>{f}</li>)}
+                        </ul>
+                        <dl className="br-works-specs">
+                          {p.stack.map(r => (
+                            <div key={r.l}>
+                              <dt>{r.l}</dt>
+                              <dd>{r.t}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </div>
                     </div>
                   </div>
 
                   <div className="br-works-actions">
-                    <button type="button" className="br-text-cta" aria-expanded={isOpen} onClick={() => toggle(p.visual)}>
-                      {isOpen ? 'Close' : 'The idea behind it'}
+                    <button type="button" className="br-text-cta" onClick={() => toggle(p.n)}>
+                      {isOpen ? 'Close' : 'Read more'}
                     </button>
-                    {p.links.map(l => (
-                      <a key={l.label} className="br-text-cta" href={l.href} target="_blank" rel="noopener noreferrer">{l.label} ↗</a>
-                    ))}
+                    {p.github && (
+                      <a className="br-text-cta" href={p.github} target="_blank" rel="noopener noreferrer">
+                        GitHub ↗
+                      </a>
+                    )}
+                    {p.live && (
+                      <a className="br-text-cta" href={p.live.href} target="_blank" rel="noopener noreferrer">
+                        {p.live.label} ↗
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>
@@ -232,8 +266,8 @@ export default function WorkBrutalist() {
         {mode !== 'stack' && (
           <nav className="br-works-nav" aria-label="Projects">
             {PROJECTS.map((p, i) => (
-              <button key={p.visual} type="button" aria-current={active === i ? 'true' : undefined} onClick={() => goToIndex(i)}>
-                {p.title}
+              <button key={p.n} type="button" aria-current={active === i ? 'true' : undefined} onClick={() => goToIndex(i)}>
+                {p.visual[0].toUpperCase() + p.visual.slice(1)}
               </button>
             ))}
           </nav>
