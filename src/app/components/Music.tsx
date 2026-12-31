@@ -7,7 +7,8 @@ type Song = Track & { isPlaying: boolean; progressMs?: number; durationMs?: numb
 
 const PROFILE = 'https://open.spotify.com/user/mooshie77627';
 
-export default function Listening() {
+/** Picks up where the about text ends: what is playing, said as a sentence, then the month's top songs. */
+export default function Music() {
   const [song, setSong] = useState<Song | null>(null);
   const [top, setTop] = useState<Track[]>([]);
   const [progress, setProgress] = useState(0);
@@ -25,7 +26,7 @@ export default function Listening() {
     return () => { alive = false; window.clearInterval(timer); };
   }, []);
 
-  /* Keep the bar moving between checks */
+  /* Keep the line under the song moving between checks */
   useEffect(() => {
     if (!song?.durationMs) return;
     const { durationMs, progressMs = 0, isPlaying } = song;
@@ -38,38 +39,39 @@ export default function Listening() {
   }, [song]);
 
   return (
-    <section id="listening" className="ty-section">
-      <div className="ty-listen-head">
-        <h2 className="ty-title">What I’m listening to</h2>
-        <a href={PROFILE} target="_blank" rel="noopener noreferrer">My Spotify</a>
-      </div>
-      <div className="ty-music">
+    <>
+      <p className="ty-statement ty-tune">
         {song?.title ? (
-          <a className="ty-song" href={song.songUrl} target="_blank" rel="noopener noreferrer">
-            {song.albumImageUrl && <img src={song.albumImageUrl} alt="" width={340} height={340} />}
-            <span>{song.isPlaying ? 'Playing right now' : 'Paused'}</span>
-            <strong>{song.title}</strong>
-            <span>{song.artist}</span>
-            {!!song.durationMs && <div className="ty-bar"><span style={{ transform: `scaleX(${progress})` }} /></div>}
-          </a>
-        ) : <p>{ready ? 'Nothing playing right now.' : ''}</p>}
+          <>
+            {song.isPlaying ? 'Right now it’s ' : 'On pause: '}
+            <a href={song.songUrl} target="_blank" rel="noopener noreferrer" style={{ '--played': `${progress * 100}%` } as React.CSSProperties}>
+              {song.albumImageUrl && <img src={song.albumImageUrl} alt="" />}
+              <span>{song.title}</span>
+            </a>
+            {song.artist && ` by ${song.artist}`}.
+          </>
+        ) : ready ? 'Nothing’s playing right now.' : '\u00a0'}
+      </p>
+
+      <div className="ty-repeat">
+        <p>
+          {top.length > 0 && <span>On repeat this month</span>}
+          <a href={PROFILE} target="_blank" rel="noopener noreferrer">My Spotify</a>
+        </p>
         {top.length > 0 && (
-          <div>
-            <h3>On repeat this month</h3>
-            <ol>
-              {top.map(t => (
-                <li key={`${t.title}-${t.artist}`}>
-                  <a href={t.songUrl} target="_blank" rel="noopener noreferrer">
-                    {t.albumImageUrl ? <img src={t.albumImageUrl} alt="" width={52} height={52} loading="lazy" /> : <i />}
-                    <strong>{t.title}</strong>
-                    <span>{t.artist}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <ol>
+            {top.map(t => (
+              <li key={`${t.title}-${t.artist}`}>
+                <a href={t.songUrl} target="_blank" rel="noopener noreferrer">
+                  {t.albumImageUrl ? <img src={t.albumImageUrl} alt="" loading="lazy" /> : <i />}
+                  <strong>{t.title}</strong>
+                  <span>{t.artist}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
         )}
       </div>
-    </section>
+    </>
   );
 }
