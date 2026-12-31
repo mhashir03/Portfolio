@@ -1,106 +1,56 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import ProjectVisual, { type VisualId } from './ProjectVisuals';
 
-const PROJECTS = [
+type Project = {
+  n: string;
+  visual: VisualId;
+  title: string;
+  credit: string;
+  hook: string;
+  points: { lead: string; text: string }[];
+  stack: string;
+  github: string | null;
+  live: { href: string; label: string } | null;
+};
+
+const PROJECTS: Project[] = [
   {
-    n: '01', title: 'DEVGRAPH', org: 'PERSONAL', badge: null, year: '2026',
-    hook: 'AI-powered repository intelligence.',
-    overview: 'AI-powered repository intelligence platform for importing GitHub repos and generating commit-pinned architecture graphs, hybrid code search, PR impact analysis, and citation-backed repo chat. Built as a TypeScript monorepo with Next.js, PostgreSQL, Redis, Docker, and BullMQ.',
-    features: [
-      'Built commit-pinned code graphs for TypeScript and JavaScript repos via tree-sitter and ts-morph with 95%+ symbol resolution',
-      'Architected BullMQ pipeline with Redis, SSE progress streaming, immutable snapshots, and reverse-reachability PR analysis',
-      'Built hybrid search using PostgreSQL full-text search, pgvector embeddings, and reciprocal rank fusion',
-      'Implemented citation-backed repo chat and documentation flows with deterministic analysis first, no LLM required',
+    n: '01', visual: 'tattle', title: 'TATTLE', credit: 'Coming to iPhone.',
+    hook: 'The alarm that tells on you.',
+    points: [
+      { lead: 'Hold to prove it.', text: 'One sleepy tap won’t do. You have to hold the screen.' },
+      { lead: 'Real stakes.', text: 'Run out the clock and a friend you picked gets a text.' },
+      { lead: 'Built end to end.', text: 'I made the iPhone app, the server behind the texts, and the waitlist site.' },
     ],
-    tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Redis', 'Docker'],
-    stack: [
-      { l: 'Frontend', t: 'Next.js 15 + React' },
-      { l: 'Analysis', t: 'tree-sitter + ts-morph' },
-      { l: 'Data',     t: 'PostgreSQL + pgvector' },
-      { l: 'Pipeline', t: 'BullMQ + Redis + SSE' },
-    ],
-    github: 'https://github.com/mhashir03/DevGraph',
-    live:   null as string | null,
+    stack: 'SwiftUI, AlarmKit, StoreKit, TypeScript, Cloudflare Workers',
+    github: null,
+    live:   { href: 'https://tattle.fyi', label: 'Join the waitlist' },
   },
   {
-    n: '02', title: 'OPEN POLITIC', org: 'FALL 2025', badge: null, year: '2025',
-    hook: 'Search and explore U.S. legislation.',
-    overview: 'Full-stack platform for searching and exploring U.S. legislation. Led Scrum ceremonies for a 5-person team while developing the Next.js/React frontend and integrating Congress.gov REST APIs.',
-    features: [
-      'Led Scrum ceremonies for a 5-person team while developing the Next.js/React frontend using Trello',
-      'Integrated Congress.gov REST APIs powering real-time policy search and filtering',
-      'Containerized application with Docker and collaborated on backend integration and deployment workflows',
+    n: '02', visual: 'kira', title: 'KIRA', credit: 'Top 10 at DevFest WashU 2025.',
+    hook: 'Show where it hurts, find out which doctor to see.',
+    points: [
+      { lead: 'Any way you like.', text: 'Tap a body, talk, type or send a photo.' },
+      { lead: 'Emergencies first.', text: 'Signs like chest pain are flagged right away, without waiting for the AI.' },
+      { lead: 'Top 10 of 40+ teams.', text: 'Built in under 24 hours, after changing ideas mid-hackathon.' },
     ],
-    tech: ['Next.js', 'Spring Boot', 'MongoDB', 'Docker'],
-    stack: [
-      { l: 'Frontend', t: 'Next.js + React' },
-      { l: 'Backend',  t: 'Spring Boot' },
-      { l: 'Database', t: 'MongoDB' },
-      { l: 'DevOps',   t: 'Docker + CI/CD' },
-    ],
-    github: 'https://github.com/ngup1/PolicyMe',
-    live:   null,
-  },
-  {
-    n: '03', title: 'KIRA', org: 'DEVFEST WASHU 2025', badge: 'TOP 10', year: '2025',
-    hook: 'AI medical triage. Top 10 at DevFest WashU.',
-    overview: 'AI-powered medical triage web app built with Next.js, React, and Gemini API. Responsive frontend with voice input and real-time AI symptom analysis — pivoted mid-hackathon to earn Top 10 among 40+ teams in under 24 hours.',
-    features: [
-      'Built AI-powered medical triage application using Next.js, React, and Gemini API',
-      'Developed responsive frontend with voice input and real-time AI symptom analysis workflows',
-      'Pivoted mid-hackathon, earning Top 10 among 40+ teams in under 24 hours',
-      'Results include specialist recommendations and clear medical disclaimers',
-    ],
-    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Gemini AI'],
-    stack: [
-      { l: 'Framework', t: 'Next.js + React' },
-      { l: 'Language',  t: 'TypeScript' },
-      { l: 'AI',        t: 'Google Gemini API' },
-      { l: 'Voice',     t: 'Web Speech API' },
-    ],
+    stack: 'Next.js, React, TypeScript, Gemini API',
     github: 'https://github.com/mhashir03/Kira',
     live:   null,
   },
   {
-    n: '04', title: 'OZZY', org: 'HACKSLU 2025', badge: 'MOST INNOVATIVE', year: '2025',
-    hook: 'Speech accessibility. Most Innovative at HackSLU.',
-    overview: 'React Native app built in 24 hours that helps users with speech difficulties communicate. Designed the complete frontend, brand identity, and logo, with secure Whisper API integration for real-time speech processing.',
-    features: [
-      'Designed the complete React Native frontend and created Ozzy\'s brand identity and logo',
-      'Integrated Whisper API with secure API calls for real-time speech processing',
-      'Won Most Innovative Project at HackSLU 2025 among 3-person teams in under 24 hours',
-      'Cross-platform iOS + Android via React Native & Expo',
+    n: '03', visual: 'ozzy', title: 'OZZY', credit: 'Most Innovative at HackSLU 2025.',
+    hook: 'Helps people with speech difficulties be understood.',
+    points: [
+      { lead: 'Talk your way.', text: 'Ozzy writes down what you meant and says it out loud.' },
+      { lead: 'Made for two.', text: 'Half the screen is upside down, so the person across can read it too.' },
+      { lead: 'Won Most Innovative.', text: 'Three of us built it in 24 hours. I designed the whole app, brand and logo.' },
     ],
-    tech: ['React Native', 'TypeScript', 'Expo', 'Whisper API'],
-    stack: [
-      { l: 'Framework', t: 'React Native & Expo' },
-      { l: 'Language',  t: 'TypeScript' },
-      { l: 'Speech AI', t: 'OpenAI Whisper API' },
-      { l: 'Audio',     t: 'Expo AV & Expo Speech' },
-    ],
+    stack: 'React Native, Expo, TypeScript, OpenAI',
     github: 'https://github.com/mhashir03/Ozzy',
-    live:   null,
-  },
-  {
-    n: '05', title: 'RECOIL SCRIPT', org: 'PERSONAL', badge: null, year: '2023',
-    hook: 'Hardware-timed mouse automation in Lua.',
-    overview: 'Lua macro for Logitech G HUB that interfaces with hardware API for precise, consistent mouse movement automation. Event-driven architecture with millisecond-level timing, Caps Lock toggle, and multi-input detection.',
-    features: [
-      'Event-driven: watches for specific mouse + keyboard combinations',
-      'Millisecond-level timing for natural-feeling movement patterns',
-      'Caps Lock toggle for instant on/off mid-session',
-      'Direct Logitech G HUB Scripting API integration',
-    ],
-    tech: ['Lua', 'Logitech G HUB API', 'Input Automation'],
-    stack: [
-      { l: 'Language', t: 'Lua' },
-      { l: 'Platform', t: 'Logitech G HUB' },
-      { l: 'API',      t: 'G HUB Scripting API' },
-      { l: 'Domain',   t: 'Input Automation' },
-    ],
-    github: 'https://github.com/mhashir03/Recoil-Script',
-    live:   null,
+    live:   { href: 'https://devpost.com/software/ozzy', label: 'Devpost' },
   },
 ];
 
@@ -153,6 +103,8 @@ export default function WorkBrutalist() {
       const track = trackRef.current;
       if (!el) return;
       const { top, progress } = pinMetrics(el);
+      // Lets each device turn to face you as its project arrives
+      el.style.setProperty('--works-pos', (progress * last).toFixed(4));
       const i = Math.round(progress * last);
       setActive(prev => (prev === i ? prev : i));
       if (track) {
@@ -236,82 +188,61 @@ export default function WorkBrutalist() {
               <article
                 key={p.n}
                 className={`br-works-panel${isOpen ? ' br-works-panel--open' : ''}`}
-                aria-current={active === i ? 'true' : undefined}
+                style={{ ['--i' as string]: i }}
               >
-                <div className="br-works-meta">
-                  <div className="br-works-meta-left">
-                    <span className="br-works-index">{p.n}</span>
-                    <span>{p.org}</span>
-                  </div>
-                  <div className="br-works-meta-left">
-                    {p.badge && <span className="br-works-badge">{p.badge}</span>}
-                    <span>{p.year}</span>
-                  </div>
-                </div>
+                <ProjectVisual id={p.visual} />
 
-                <h2 className="br-works-title">
-                  <button type="button" onClick={() => toggle(p.n)} aria-expanded={isOpen}>
-                    {p.title}
-                  </button>
-                </h2>
+                <div className="br-works-body">
+                  <h2 className="br-works-title">
+                    <button type="button" onClick={() => toggle(p.n)} aria-expanded={isOpen}>
+                      {p.title}
+                    </button>
+                  </h2>
 
-                <p className="br-works-hook">{isOpen ? p.overview : p.hook}</p>
-                <div className="br-works-tech">
-                  {p.tech.map(t => <span key={t}>{t}</span>)}
-                </div>
+                  <p className="br-works-hook">{p.hook}</p>
+                  <p className="br-works-credit">{p.credit}</p>
 
-                <div className="br-works-detail-clip" inert={!isOpen}>
-                  <div className="br-works-detail-clip-inner">
-                    <div className="br-works-detail">
-                      {p.features.map((f, fi) => (
-                        <div key={fi} style={{ display: 'flex', gap: 10, marginBottom: 8, alignItems: 'start' }}>
-                          <span style={{ color: 'var(--br-accent)', flexShrink: 0 }}>—</span>
-                          <span style={{ fontSize: 14, lineHeight: 1.55, color: 'var(--br-ink)' }}>{f}</span>
-                        </div>
-                      ))}
-                      <div style={{ marginTop: 16, display: 'grid', gap: 6 }}>
-                        {p.stack.map((r) => (
-                          <div key={r.l} className="br-works-stack-row">
-                            <span style={{ fontFamily: 'var(--font-mono-sp)', fontSize: 11, color: 'var(--br-ink3)' }}>{r.l}</span>
-                            <span style={{ fontSize: 13 }}>{r.t}</span>
-                          </div>
-                        ))}
+                  <div className="br-works-detail-clip" inert={!isOpen}>
+                    <div className="br-works-detail-clip-inner">
+                      <div className="br-works-detail">
+                        <ul className="br-works-features">
+                          {p.points.map(f => <li key={f.lead}><strong>{f.lead}</strong> {f.text}</li>)}
+                        </ul>
+                        <p className="br-works-made">Made with {p.stack}</p>
                       </div>
                     </div>
                   </div>
-                </div>
 
-                <div className="br-works-actions">
-                  <button type="button" className="br-text-cta" onClick={() => toggle(p.n)}>
-                    {isOpen ? 'Close ↑' : 'Read more →'}
-                  </button>
-                  {p.github && (
-                    <a className="br-text-cta" href={p.github} target="_blank" rel="noopener noreferrer">
-                      GitHub ↗
-                    </a>
-                  )}
-                  {p.live && (
-                    <a className="br-text-cta" href={p.live} target="_blank" rel="noopener noreferrer">
-                      Live ↗
-                    </a>
-                  )}
-                </div>
-
-                <div className="br-works-dots" role="tablist" aria-label="Projects">
-                  {PROJECTS.map((dot, di) => (
-                    <button
-                      key={dot.n}
-                      type="button"
-                      className={`br-works-dot${active === di ? ' br-works-dot--active' : ''}`}
-                      aria-label={`Go to ${dot.title}`}
-                      onClick={() => goToIndex(di)}
-                    />
-                  ))}
+                  <div className="br-works-actions">
+                    <button type="button" className="br-text-cta" onClick={() => toggle(p.n)}>
+                      {isOpen ? 'Close' : 'Read more'}
+                    </button>
+                    {p.github && (
+                      <a className="br-text-cta" href={p.github} target="_blank" rel="noopener noreferrer">
+                        GitHub ↗
+                      </a>
+                    )}
+                    {p.live && (
+                      <a className="br-text-cta" href={p.live.href} target="_blank" rel="noopener noreferrer">
+                        {p.live.label} ↗
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             );
           })}
         </div>
+
+        {mode !== 'stack' && (
+          <nav className="br-works-nav" aria-label="Projects">
+            {PROJECTS.map((p, i) => (
+              <button key={p.n} type="button" aria-current={active === i ? 'true' : undefined} onClick={() => goToIndex(i)}>
+                {p.visual[0].toUpperCase() + p.visual.slice(1)}
+              </button>
+            ))}
+          </nav>
+        )}
       </div>
     </section>
   );

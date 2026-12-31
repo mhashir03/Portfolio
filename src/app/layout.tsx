@@ -20,7 +20,15 @@ const spaceMono = Space_Mono({
 
 export const metadata: Metadata = {
   title: "HASHIR",
-  description: "swe, portfolio, personal website",
+  description: "Muhammad Hashir is a software engineer in St. Louis. Projects, work and charcoal drawings.",
+  metadataBase: new URL("https://www.hashir.fyi"),
+  openGraph: {
+    title: "Muhammad Hashir, software engineer",
+    description: "Projects, work and charcoal drawings.",
+    url: "/",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: '/favicon.ico',
   },
@@ -29,7 +37,6 @@ export const metadata: Metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  viewportFit: "cover" as const,
 };
 
 export default function RootLayout({

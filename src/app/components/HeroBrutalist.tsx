@@ -43,15 +43,15 @@ export default function HeroBrutalist() {
 
         <div className="br-hero-ctas">
           <button type="button" className="br-text-cta" onClick={() => goTo('projects')}>
-            View projects →
+            View projects
           </button>
           <a
             className="br-text-cta"
-            href="/Muhammad_Hashir_Resume.pdf"
+            href="https://www.linkedin.com/in/mhashir03/"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Resume ↗
+            LinkedIn ↗
           </a>
         </div>
       </div>

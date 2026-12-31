@@ -72,7 +72,7 @@ const Header = () => {
               </svg>
             </a>
             <a 
-              href="mailto:mhashir0318@gmail.com"
+              href="#contact"
               className="social-icon"
               aria-label="Email"
             >
@@ -97,14 +97,6 @@ const Header = () => {
             >
               Experience
             </button>
-            <a 
-              href="/Muhammad_Hashir_Resume.pdf" 
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-secondary"
-            >
-              Resume
-            </a>
           </div>
         </div>
         
