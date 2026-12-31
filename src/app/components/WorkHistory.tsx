@@ -4,10 +4,10 @@ import React, { useState } from 'react';
 
 const ROLES = [
   { org: 'Leidos', role: 'Software Engineer', when: 'Aug 2026 to now', story: 'I built a platform from scratch that finds what changed between documents, cutting manual review from 320 hours to 29.' },
-  { org: 'The Health App', role: 'Software Engineer', when: 'Jan to May 2026', story: 'Three of us built tools that help patients understand their health. I shipped tested features that work in several languages.' },
+  { org: 'The Health App', role: 'Software Engineer', when: 'Jan to May 2026', story: 'Three of us built an app that helps people understand their health. I made its heart risk API and a questionnaire in five languages, and set up its tests.' },
   { org: 'Saint Louis University', role: 'Teaching Assistant, Operating Systems', when: 'Aug to Dec 2025', story: 'I held weekly office hours for 28 students and graded over 500 labs and assignments in C.' },
-  { org: 'Where’s Religion?', role: 'Software Engineer', when: 'Aug to Dec 2025', story: 'I built cross-platform features for more than 1,000 people, set up CI/CD, and migrated MongoDB with no downtime.' },
-  { org: 'Headstarter', role: 'Software Engineer Intern', when: 'Jun to Aug 2025', story: 'I built AI software for healthcare and real estate startups: pipelines that read documents, and recommendation systems serving over a million people.' },
+  { org: 'Where’s Religion?', role: 'Software Engineer', when: 'Aug to Dec 2025', story: 'I built cross-platform features for more than 1,000 people, set up CI/CD, and moved old user data to MongoDB with no downtime.' },
+  { org: 'Headstarter', role: 'Software Engineer Intern', when: 'Jun to Aug 2025', story: 'I built AI software for healthcare and real estate startups with over a million users: a pipeline that reads forms, and a recommendation engine.' },
 ];
 
 export default function WorkHistory() {

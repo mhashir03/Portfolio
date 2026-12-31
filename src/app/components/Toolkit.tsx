@@ -2,10 +2,10 @@ import React from 'react';
 
 const TOOLS = [
   { verb: 'I write', items: ['Python', 'TypeScript', 'JavaScript', 'Java', 'Swift', 'C/C++', 'SQL'] },
-  { verb: 'I build with', items: ['Next.js', 'Node.js', 'Vue', 'React', 'React Native'] },
-  { verb: 'I ship on', items: ['PostgreSQL', 'MongoDB', 'Redis', 'Docker', 'AWS', 'Git'] },
+  { verb: 'I build with', items: ['Next.js', 'Node.js', 'Vue', 'React', 'React Native', 'SwiftUI', 'FastAPI'] },
+  { verb: 'I ship on', items: ['PostgreSQL', 'MongoDB', 'Redis', 'Docker', 'AWS', 'Cloudflare Workers', 'GitHub Actions', 'Git'] },
   { verb: 'I work in', items: ['Cursor', 'Claude Code', 'Claude Skills', 'GitLab', 'Jira', 'Confluence'] },
-  { verb: 'I explore AI with', items: ['MCP', 'RAG', 'Agentic workflows', 'Context engineering', 'Agent skills'] },
+  { verb: 'I explore AI with', items: ['MCP', 'RAG', 'Agentic workflows', 'Context engineering', 'Agent skills', 'OpenCV', 'OCR'] },
 ];
 
 export default function Toolkit() {
