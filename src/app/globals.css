@@ -3544,24 +3544,37 @@ html[data-br-theme][data-works-snap="on"] {
   letter-spacing: -.02em;
 }
 
-.ty-contact {
+.ty-section.ty-contact {
   min-height: 100svh;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
+  padding: 120px 0 0;
+  overflow: hidden;
+}
+
+.ty-close {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  padding-bottom: 44px;
+  gap: 12px 32px;
+  padding: 0 28px;
 }
 
 .ty-now { text-wrap: balance; font-size: clamp(20px, 2.2vw, 34px); line-height: 1.3; letter-spacing: -.02em; }
 
 .ty-section .ty-hello {
-  margin: auto 0 28px -.05em;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
   text-align: left;
   font-weight: 900;
-  font-size: clamp(64px, 20.5vw, 420px);
-  line-height: .98;
-  letter-spacing: -.065em;
+  font-size: 19vw;
+  line-height: 1.12;
+  letter-spacing: -.055em;
   white-space: nowrap;
   transition: color .25s;
 }
@@ -3570,7 +3583,7 @@ html[data-br-theme][data-works-snap="on"] {
 
 .ty-reach { display: flex; flex-wrap: wrap; gap: 0 32px; font-size: 17px; }
 .ty-reach :is(a, button) { min-height: 44px; display: inline-flex; align-items: center; color: var(--br-ink); font-size: inherit; font-weight: 600; text-decoration: none; }
-.ty-reach > button { min-width: 11.5em; }
+.ty-reach > button { min-width: 5.4em; }
 .ty-reach :is(a, button):hover { text-decoration: underline; text-underline-offset: 5px; }
 
 @media (max-width: 900px) {
@@ -3587,7 +3600,9 @@ html[data-br-theme][data-works-snap="on"] {
   .ty-gallery > footer p span { display: block; }
   .ty-stage button { padding: 64px 16px 100px; }
   .ty-stage--near button { padding: 0; }
-  .ty-contact { padding-bottom: 28px; }
+  .ty-section.ty-contact { padding: 96px 0 0; }
+  .ty-close { padding: 0 20px 10px; }
+  .ty-reach { column-gap: clamp(12px, 5vw, 28px); font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3596,19 +3611,6 @@ html[data-br-theme][data-works-snap="on"] {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
-.br-footer {
-  border-top: 1px solid var(--br-line);
-  padding: 18px 28px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  font-family: var(--font-archivo);
-  font-size: 14px;
-  color: var(--br-ink2);
-  background: var(--br-bg);
-}
 
 @media (max-width: 900px) {
   .br-nav {
@@ -3696,9 +3698,6 @@ html[data-br-theme][data-works-snap="on"] {
     white-space: normal;
   }
 
-  .br-footer {
-    padding: 16px 20px;
-  }
 }
 
 @media (max-width: 700px) {
@@ -3742,7 +3741,7 @@ html[data-br-theme][data-works-snap="on"] {
 /* Big monitors: small type and controls grow with the screen */
 @media (min-width: 1800px) {
   :root { --big: clamp(17px, 1vw, 28px); }
-  .br-nav-link, .br-text-cta, .br-works-credit, .br-works-nav button, .br-works-features, .br-works-made, .br-footer,
+  .br-nav-link, .br-text-cta, .br-works-credit, .br-works-nav button, .br-works-features, .br-works-made,
   .ty-repeat, .ty-reach, .ty-gallery, .ty-gallery h2, .ty-gallery > :is(header, footer) { font-size: var(--big); }
   .ty-wall p { font-size: calc(var(--big) * .92); }
   .br-nav-logo-dot { width: calc(var(--big) * .75); height: calc(var(--big) * .75); }

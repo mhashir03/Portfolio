@@ -11,8 +11,9 @@ function letterBox(el: HTMLElement, from: number, to: number) {
   return range.getBoundingClientRect();
 }
 
-/** Scale HASHIR. so the H stem and the period sit equally far from each edge. */
-export function useFitHeroName(ref: RefObject<HTMLElement | null>) {
+/** Scale a big line (HASHIR. or Say hello.) so its first letter and its period sit equally far from each edge.
+    The hero shares its size with the page, because the text above it is placed from it. */
+export function useFitHeroName(ref: RefObject<HTMLElement | null>, share = true) {
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -49,6 +50,7 @@ export function useFitHeroName(ref: RefObject<HTMLElement | null>) {
       const shift = box2.left + pad - H2.left;
       el.style.transform = `translateX(${shift}px)`;
 
+      if (!share) return;
       document.documentElement.style.setProperty('--br-hero-name-size', `${size}px`);
       document.documentElement.style.setProperty('--br-hero-name-shift', `${shift}px`);
     };
@@ -59,5 +61,5 @@ export function useFitHeroName(ref: RefObject<HTMLElement | null>) {
     void document.fonts?.ready.then(fit);
     fit();
     return () => ro.disconnect();
-  }, [ref]);
+  }, [ref, share]);
 }

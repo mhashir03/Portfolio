@@ -72,7 +72,7 @@ const Header = () => {
               </svg>
             </a>
             <a 
-              href="mailto:mhashir0318@gmail.com"
+              href="#contact"
               className="social-icon"
               aria-label="Email"
             >

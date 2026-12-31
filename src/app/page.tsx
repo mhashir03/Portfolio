@@ -6,7 +6,6 @@ import AboutMe          from './components/AboutMe';
 import Drawings         from './components/Drawings';
 import Toolkit          from './components/Toolkit';
 import SayHello         from './components/SayHello';
-import FooterBrutalist  from './components/FooterBrutalist';
 
 export default function Home() {
   return (
@@ -19,7 +18,6 @@ export default function Home() {
       <Drawings />
       <Toolkit />
       <SayHello />
-      <FooterBrutalist />
     </>
   );
 }
