@@ -1,7 +1,3 @@
-'use client';
-
-import React, { useState } from 'react';
-
 const ROLES = [
   { org: 'Leidos', role: 'Software Engineer', when: 'Aug 2026 to now', story: 'My job right now. Ask me about it.' },
   { org: 'The Health App', role: 'Software Developer', when: 'Jan to May 2026', story: 'Three of us built tools that help patients understand their health. I shipped tested features that work in several languages.' },
@@ -11,21 +7,20 @@ const ROLES = [
 ];
 
 export default function WorkHistory() {
-  const [open, setOpen] = useState(0);
   return (
     <section id="experience" className="ty-section">
       <h2 className="ty-title">Where I’ve worked</h2>
-      {ROLES.map((r, i) => (
-        <div key={r.org} className={`ty-role${open === i ? ' ty-role--on' : ''}`} onPointerEnter={e => { if (e.pointerType === 'mouse') setOpen(i); }}>
-          <h3><button type="button" aria-expanded={open === i} onClick={() => setOpen(i)} onFocus={() => setOpen(i)}>{r.org}</button></h3>
-          <div className="ty-detail" inert={open !== i}>
+      <div className="ty-roles">
+        {ROLES.map(r => (
+          <article key={r.org} className="ty-role">
+            <h3>{r.org}</h3>
             <div>
               <p>{r.role}<span>{r.when}</span></p>
               <p>{r.story}</p>
             </div>
-          </div>
-        </div>
-      ))}
+          </article>
+        ))}
+      </div>
     </section>
   );
 }

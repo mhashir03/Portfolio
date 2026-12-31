@@ -3,9 +3,9 @@
 import React, { useEffect, useState } from 'react';
 
 const NAME = 'HASHIR';
-const TYPE_MS = 180;   // delay between letters
-const HOLD_MS = 300;   // pause once fully typed
-const EXIT_MS = 600;   // overlay fade-out duration
+const TYPE_MS = 85;    // delay between letters
+const HOLD_MS = 140;   // pause once fully typed
+const EXIT_MS = 450;   // overlay fade-out duration
 
 type Phase = 'typing' | 'exiting' | 'done';
 
@@ -15,12 +15,14 @@ export default function IntroGate({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) {
+    // Once a visit is enough
+    if (reduce || sessionStorage.getItem('intro')) {
       setTyped(NAME);
       setPhase('done');
       return;
     }
 
+    sessionStorage.setItem('intro', '1');
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     window.scrollTo(0, 0);
@@ -85,10 +87,10 @@ export default function IntroGate({ children }: { children: React.ReactNode }) {
           />
 
           {/* HASHIR. — stays fixed and fully opaque, perfectly aligned with the hero title */}
-          <h1
+          <div
             style={{
               position: 'absolute',
-              bottom: 0,
+              bottom: 'var(--br-hero-name-drop, 0px)',
               left: 0,
               right: 0,
               fontWeight: 900,
@@ -109,7 +111,7 @@ export default function IntroGate({ children }: { children: React.ReactNode }) {
             <span style={{ color: 'var(--br-accent)', letterSpacing: 0, animation: 'brBlink 1s step-end infinite' }}>
               .
             </span>
-          </h1>
+          </div>
         </div>
       )}
     </>
