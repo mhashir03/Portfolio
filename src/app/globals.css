@@ -3583,7 +3583,7 @@ html[data-br-theme][data-works-snap="on"] {
 
 .ty-reach { display: flex; flex-wrap: wrap; gap: 0 32px; font-size: 17px; }
 .ty-reach :is(a, button) { min-height: 44px; display: inline-flex; align-items: center; color: var(--br-ink); font-size: inherit; font-weight: 600; text-decoration: none; }
-.ty-reach > button { min-width: 5.4em; }
+.ty-reach > button { min-width: 15.6em; white-space: nowrap; }
 .ty-reach :is(a, button):hover { text-decoration: underline; text-underline-offset: 5px; }
 
 @media (max-width: 900px) {

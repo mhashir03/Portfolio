@@ -5,7 +5,7 @@ import { useFitHeroName } from '../hooks/useFitHeroName';
 
 const SUBJECT = 'Hey Hashir';
 
-/* The address is only put together when someone asks for it, so it is never written on the page or in its source. */
+/* The address is put together in the browser and shown masked, so the real one is never on the page or in its source. */
 function buildEmail() {
   const local = String.fromCharCode(109, 104, 97, 115, 104, 105, 114, 48, 51, 49, 56);
   const domain = String.fromCharCode(103, 109, 97, 105, 108, 46, 99, 111, 109);
@@ -15,10 +15,12 @@ function buildEmail() {
 export default function SayHello() {
   const helloRef = useRef<HTMLButtonElement>(null);
   useFitHeroName(helloRef, false);
+  const [masked, setMasked] = useState('');
   const [time, setTime] = useState('');
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
+    setMasked(buildEmail().replace('@', ' [at] ').replace('.', ' [dot] '));
     const tick = () => setTime(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' }).format(new Date()).toLowerCase());
     tick();
     const timer = window.setInterval(tick, 1000);
@@ -46,7 +48,7 @@ export default function SayHello() {
       <div className="ty-close">
         <p className="ty-now">{time ? `It’s ${time} here in St. Louis. Write any time.` : 'Write any time.'}</p>
         <div className="ty-reach">
-          <button type="button" onClick={copy}><span aria-live="polite">{copied ? 'Copied' : 'Copy email'}</span></button>
+          <button type="button" title="Copy email" onClick={copy}><span aria-live="polite">{copied ? 'Copied' : masked || '\u00a0'}</span></button>
           <a href="https://www.linkedin.com/in/mhashir03/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           <a href="https://github.com/mhashir03" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
